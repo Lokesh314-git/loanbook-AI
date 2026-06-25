@@ -1,0 +1,116 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Group to center and scale our logo centerpiece to fit perfectly at 66dp -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.8"
+        android:scaleY="0.8">
+        
+        <!-- Book Shadows / Backing cover -->
+        <path
+            android:fillColor="#0f172a"
+            android:pathData="M54,78.5 C40,76.5 28.5,78 20.5,79.5 C20,79.6 19.5,79.2 19.5,78.7 V31.5 C19.5,31 20,30.6 20.5,30.5 C28.5,29 40,27.5 54,29.5 C68,27.5 79.5,29 87.5,30.5 C88,30.6 88.5,31 88.5,31.5 V78.7 C88.5,79.2 88,79.6 87.5,79.5 C79.5,78 68,76.5 54,78.5 Z" />
+
+        <!-- Double Page Sheets (White pages) -->
+        <!-- Left Sheet -->
+        <path
+            android:fillColor="#ffffff"
+            android:pathData="M52.5,76.5 C40,74.5 29.5,75.8 22.5,77 V32.5 C29.5,31.3 40,30 52.5,32 Z" />
+
+        <!-- Right Sheet -->
+        <path
+            android:fillColor="#ffffff"
+            android:pathData="M55.5,32 C68,30 78.5,31.3 85.5,32.5 V77 C78.5,75.8 68,74.5 55.5,76.5 Z" />
+
+        <!-- Center Divider Spine -->
+        <path
+            android:strokeColor="#0f172a"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:pathData="M54,30.5 V77.5" />
+
+        <!-- Left Page Horizontal Lines -->
+        <path
+            android:strokeColor="#334155"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M28,40 H47" />
+        <path
+            android:strokeColor="#334155"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M28,48 H47" />
+        <path
+            android:strokeColor="#334155"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M28,56 H47" />
+        <path
+            android:strokeColor="#334155"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M28,64 H47" />
+        <path
+            android:strokeColor="#334155"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M28,72 H41" />
+
+        <!-- Right Page Horizontal Lines -->
+        <path
+            android:strokeColor="#334155"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M61,40 H80" />
+        <path
+            android:strokeColor="#334155"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M61,48 H72" />
+        <path
+            android:strokeColor="#334155"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M61,56 H72" />
+        <path
+            android:strokeColor="#334155"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M61,64 H80" />
+        <path
+            android:strokeColor="#334155"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M61,72 H75" />
+
+        <!-- Thick Chunky Pencil Writing (Angled at 45° pointing to center right page) -->
+        <!-- Pencil Main Body (Dark Charcoal Slate) -->
+        <path
+            android:fillColor="#0f172a"
+            android:pathData="M72,50 L87,35 L93,41 L78,56 Z" />
+            
+        <!-- Pencil Eraser Cap (Silver spacer and Red/Pink tip) -->
+        <path
+            android:fillColor="#94a3b8"
+            android:pathData="M91.5,30.5 L95.5,34.5 L93,37 L89,33 Z" />
+        <path
+            android:fillColor="#f43f5e"
+            android:pathData="M95,27 L99,31 L97.5,32.5 L93.5,28.5 Z" />
+
+        <!-- Pencil Wooden Tip Cone (Warm Wood / Light Beige) -->
+        <path
+            android:fillColor="#fed7aa"
+            android:pathData="M66,56 L72,50 L78,56 Z" />
+
+        <!-- Pencil Tip Lead (Dark Charcoal Tip) -->
+        <path
+            android:fillColor="#0f172a"
+            android:pathData="M66,56 L68.5,53.5 L71,56 Z" />
+
+    </group>
+</vector>

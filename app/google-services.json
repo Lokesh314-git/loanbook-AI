@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "420079135092",
+    "project_id": "loanbook-app",
+    "storage_bucket": "loanbook-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420079135092:android:8a72a1536777836124a421",
+        "android_client_info": {
+          "package_name": "com.aistudio.loanbook.pwkrfe"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "420079135092-2ciok9mlosv67lb6uov8ermg7f7itra3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.loanbook.pwkrfe",
+            "certificate_hash": "b3f4411c51a888d6a781feb28fa9ac478a632906"
+          }
+        },
+        {
+          "client_id": "420079135092-k2qngvnfs780gsfkir3slm1u5vofm2q1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJsAQwkzBJfdegev6ApC_kE6MYf3gInRE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "420079135092-k2qngvnfs780gsfkir3slm1u5vofm2q1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

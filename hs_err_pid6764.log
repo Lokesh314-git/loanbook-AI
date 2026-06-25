@@ -1,0 +1,1426 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 1540896 bytes. Error detail: Chunk::new
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (arena.cpp:168), pid=6764, tid=6752
+#
+# JRE version: OpenJDK Runtime Environment (21.0.9) (build 21.0.9+-14649483-b1163.86)
+# Java VM: OpenJDK 64-Bit Server VM (21.0.9+-14649483-b1163.86, mixed mode, tiered, compressed oops, compressed class ptrs, serial gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -XX:MaxMetaspaceSize=192m -XX:+UseSerialGC -XX:ReservedCodeCacheSize=64m -Xmx512m -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant -javaagent:C:\Users\Lokesh\.gradle\wrapper\dists\gradle-9.3.1-bin\23ovyewtku6u96viwx3xl3oks\gradle-9.3.1\lib\agents\gradle-instrumentation-agent-9.3.1.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.3.1
+
+Host: 13th Gen Intel(R) Core(TM) i5-13420H, 12 cores, 15G,  Windows 11 , 64 bit Build 26100 (10.0.26100.8521)
+Time: Tue Jun 23 11:23:33 2026 India Standard Time elapsed time: 46.904953 seconds (0d 0h 0m 46s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000002708123f490):  JavaThread "C2 CompilerThread2" daemon [_thread_in_native, id=6752, stack(0x0000008afb700000,0x0000008afb800000) (1024K)]
+
+
+Current CompileTask:
+C2:46905 17910       4       ksp.org.jetbrains.kotlin.metadata.ProtoBuf$Function::isInitialized (387 bytes)
+
+Stack: [0x0000008afb700000,0x0000008afb800000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x6d6c99]
+V  [jvm.dll+0x866b83]
+V  [jvm.dll+0x86919e]
+V  [jvm.dll+0x869883]
+V  [jvm.dll+0x280776]
+V  [jvm.dll+0xc07cd]
+V  [jvm.dll+0xc0d03]
+V  [jvm.dll+0x3b986b]
+V  [jvm.dll+0x3856a7]
+V  [jvm.dll+0x384b1a]
+V  [jvm.dll+0x249462]
+V  [jvm.dll+0x248a31]
+V  [jvm.dll+0x1c7344]
+V  [jvm.dll+0x2581ae]
+V  [jvm.dll+0x2566f6]
+V  [jvm.dll+0x3f48a6]
+V  [jvm.dll+0x80f118]
+V  [jvm.dll+0x6d54ed]
+C  [ucrtbase.dll+0x2cd30]
+C  [KERNEL32.DLL+0x2e957]
+C  [ntdll.dll+0x87c1c]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00000270fbd2d280, length=60, elements={
+0x00000270ed15f810, 0x00000270eccc0250, 0x00000270eccc30f0, 0x00000270eccc4010,
+0x00000270eccef3b0, 0x00000270eccefe10, 0x00000270eccf0870, 0x00000270ecd0c560,
+0x00000270ecd11300, 0x00000270ecd168c0, 0x00000270f454ad00, 0x00000270f9743aa0,
+0x00000270fabfd5a0, 0x00000270fadf4f10, 0x00000270fa963620, 0x00000270fa828770,
+0x00000270faae3040, 0x00000270face1960, 0x00000270face0c40, 0x00000270face05b0,
+0x00000270face12d0, 0x00000270face2680, 0x00000270face1ff0, 0x00000270facdf200,
+0x00000270fcca0db0, 0x00000270fcc9fa00, 0x00000270fcca1440, 0x00000270fcca2160,
+0x00000270fcca0090, 0x00000270fcca1ad0, 0x00000270fcca27f0, 0x00000270fcc9f370,
+0x00000270f97bceb0, 0x00000270f97bbb00, 0x00000270f97bdbd0, 0x00000270f97c09c0,
+0x00000270f97be260, 0x00000270f97be8f0, 0x00000270f97bd540, 0x00000270f97c2a90,
+0x00000270f9f82710, 0x00000270f9f81360, 0x00000270f9f819f0, 0x00000270f9f82da0,
+0x00000270fecf25d0, 0x00000270fecf3980, 0x00000270fecf4010, 0x00000270fecf4d30,
+0x00000270fecf81b0, 0x00000270fecf8ed0, 0x00000270fecf9560, 0x00000270fecf7490,
+0x00000270fecf8840, 0x00000270ff829e70, 0x00000270ff82c5d0, 0x00000270ff82d980,
+0x00000270f97bef80, 0x00000270fd334680, 0x000002708123edc0, 0x000002708123f490
+}
+
+Java Threads: ( => current thread )
+  0x00000270ed15f810 JavaThread "main"                              [_thread_blocked, id=28276, stack(0x0000008af7a00000,0x0000008af7b00000) (1024K)]
+  0x00000270eccc0250 JavaThread "Common-Cleaner"             daemon [_thread_blocked, id=25704, stack(0x0000008af7d00000,0x0000008af7e00000) (1024K)]
+  0x00000270eccc30f0 JavaThread "Reference Handler"          daemon [_thread_blocked, id=26964, stack(0x0000008af7e00000,0x0000008af7f00000) (1024K)]
+  0x00000270eccc4010 JavaThread "Finalizer"                  daemon [_thread_blocked, id=40208, stack(0x0000008af7f00000,0x0000008af8000000) (1024K)]
+  0x00000270eccef3b0 JavaThread "Signal Dispatcher"          daemon [_thread_blocked, id=5676, stack(0x0000008af8000000,0x0000008af8100000) (1024K)]
+  0x00000270eccefe10 JavaThread "Attach Listener"            daemon [_thread_blocked, id=6984, stack(0x0000008af8100000,0x0000008af8200000) (1024K)]
+  0x00000270eccf0870 JavaThread "Service Thread"             daemon [_thread_blocked, id=16816, stack(0x0000008af8200000,0x0000008af8300000) (1024K)]
+  0x00000270ecd0c560 JavaThread "Monitor Deflation Thread"   daemon [_thread_blocked, id=9488, stack(0x0000008af8300000,0x0000008af8400000) (1024K)]
+  0x00000270ecd11300 JavaThread "C2 CompilerThread0"         daemon [_thread_in_native, id=14240, stack(0x0000008af8400000,0x0000008af8500000) (1024K)]
+  0x00000270ecd168c0 JavaThread "C1 CompilerThread0"         daemon [_thread_blocked, id=11420, stack(0x0000008af8500000,0x0000008af8600000) (1024K)]
+  0x00000270f454ad00 JavaThread "Notification Thread"        daemon [_thread_blocked, id=10792, stack(0x0000008af8600000,0x0000008af8700000) (1024K)]
+  0x00000270f9743aa0 JavaThread "Daemon health stats"               [_thread_blocked, id=30796, stack(0x0000008af8800000,0x0000008af8900000) (1024K)]
+  0x00000270fabfd5a0 JavaThread "Incoming local TCP Connector on port 55835"        [_thread_in_native, id=42408, stack(0x0000008af8a00000,0x0000008af8b00000) (1024K)]
+  0x00000270fadf4f10 JavaThread "Daemon periodic checks"            [_thread_blocked, id=10228, stack(0x0000008af8b00000,0x0000008af8c00000) (1024K)]
+  0x00000270fa963620 JavaThread "Daemon"                            [_thread_blocked, id=39072, stack(0x0000008af8c00000,0x0000008af8d00000) (1024K)]
+  0x00000270fa828770 JavaThread "Handler for socket connection from /127.0.0.1:55835 to /127.0.0.1:55836"        [_thread_in_native, id=7980, stack(0x0000008af8d00000,0x0000008af8e00000) (1024K)]
+  0x00000270faae3040 JavaThread "Cancel handler"                    [_thread_blocked, id=36484, stack(0x0000008af8e00000,0x0000008af8f00000) (1024K)]
+  0x00000270face1960 JavaThread "Daemon worker"                     [_thread_blocked, id=23996, stack(0x0000008af8f00000,0x0000008af9000000) (1024K)]
+  0x00000270face0c40 JavaThread "Asynchronous log dispatcher for DefaultDaemonConnection: socket connection from /127.0.0.1:55835 to /127.0.0.1:55836"        [_thread_blocked, id=7680, stack(0x0000008af9000000,0x0000008af9100000) (1024K)]
+  0x00000270face05b0 JavaThread "Stdin handler"                     [_thread_blocked, id=9940, stack(0x0000008af9100000,0x0000008af9200000) (1024K)]
+  0x00000270face12d0 JavaThread "Daemon client event forwarder"        [_thread_blocked, id=21652, stack(0x0000008af9200000,0x0000008af9300000) (1024K)]
+  0x00000270face2680 JavaThread "Cache worker for journal cache (C:\Users\Lokesh\.gradle\caches\journal-1)"        [_thread_blocked, id=25688, stack(0x0000008af9300000,0x0000008af9400000) (1024K)]
+  0x00000270face1ff0 JavaThread "File lock request listener"        [_thread_in_native, id=31076, stack(0x0000008af9400000,0x0000008af9500000) (1024K)]
+  0x00000270facdf200 JavaThread "Cache worker for file hash cache (C:\Users\Lokesh\.gradle\caches\9.3.1\fileHashes)"        [_thread_blocked, id=9968, stack(0x0000008af9500000,0x0000008af9600000) (1024K)]
+  0x00000270fcca0db0 JavaThread "Cache worker for file hash cache (D:\My projects\loanbook-final\.gradle\9.3.1\fileHashes)"        [_thread_blocked, id=27840, stack(0x0000008af9600000,0x0000008af9700000) (1024K)]
+  0x00000270fcc9fa00 JavaThread "Cache worker for Build Output Cleanup Cache (D:\My projects\loanbook-final\.gradle\buildOutputCleanup)"        [_thread_blocked, id=40864, stack(0x0000008af9700000,0x0000008af9800000) (1024K)]
+  0x00000270fcca1440 JavaThread "File watcher server"        daemon [_thread_in_native, id=6008, stack(0x0000008af9800000,0x0000008af9900000) (1024K)]
+  0x00000270fcca2160 JavaThread "File watcher consumer"      daemon [_thread_blocked, id=43484, stack(0x0000008af9900000,0x0000008af9a00000) (1024K)]
+  0x00000270fcca0090 JavaThread "Cache worker for checksums cache (D:\My projects\loanbook-final\.gradle\9.3.1\checksums)"        [_thread_blocked, id=30368, stack(0x0000008af8900000,0x0000008af8a00000) (1024K)]
+  0x00000270fcca1ad0 JavaThread "Cache worker for file content cache (C:\Users\Lokesh\.gradle\caches\9.3.1\fileContent)"        [_thread_blocked, id=12356, stack(0x0000008af9a00000,0x0000008af9b00000) (1024K)]
+  0x00000270fcca27f0 JavaThread "Cache worker for cache directory md-supplier (C:\Users\Lokesh\.gradle\caches\9.3.1\md-supplier)"        [_thread_blocked, id=35240, stack(0x0000008af9b00000,0x0000008af9c00000) (1024K)]
+  0x00000270fcc9f370 JavaThread "Cache worker for cache directory md-rule (C:\Users\Lokesh\.gradle\caches\9.3.1\md-rule)"        [_thread_blocked, id=40656, stack(0x0000008af9c00000,0x0000008af9d00000) (1024K)]
+  0x00000270f97bceb0 JavaThread "Unconstrained build operations"        [_thread_blocked, id=31724, stack(0x0000008af9e00000,0x0000008af9f00000) (1024K)]
+  0x00000270f97bbb00 JavaThread "Unconstrained build operations Thread 2"        [_thread_blocked, id=32148, stack(0x0000008af9f00000,0x0000008afa000000) (1024K)]
+  0x00000270f97bdbd0 JavaThread "Unconstrained build operations Thread 3"        [_thread_blocked, id=11400, stack(0x0000008afa000000,0x0000008afa100000) (1024K)]
+  0x00000270f97c09c0 JavaThread "Unconstrained build operations Thread 4"        [_thread_blocked, id=32440, stack(0x0000008afa100000,0x0000008afa200000) (1024K)]
+  0x00000270f97be260 JavaThread "Unconstrained build operations Thread 5"        [_thread_blocked, id=43460, stack(0x0000008afa200000,0x0000008afa300000) (1024K)]
+  0x00000270f97be8f0 JavaThread "Unconstrained build operations Thread 6"        [_thread_blocked, id=31580, stack(0x0000008af8700000,0x0000008af8800000) (1024K)]
+  0x00000270f97bd540 JavaThread "Memory manager"                    [_thread_blocked, id=17856, stack(0x0000008afa300000,0x0000008afa400000) (1024K)]
+  0x00000270f97c2a90 JavaThread "build event listener"              [_thread_blocked, id=42708, stack(0x0000008afa400000,0x0000008afa500000) (1024K)]
+  0x00000270f9f82710 JavaThread "pool-3-thread-1"                   [_thread_blocked, id=36772, stack(0x0000008afa500000,0x0000008afa600000) (1024K)]
+  0x00000270f9f81360 JavaThread "build event listener"              [_thread_blocked, id=19064, stack(0x0000008afa600000,0x0000008afa700000) (1024K)]
+  0x00000270f9f819f0 JavaThread "included builds"                   [_thread_blocked, id=42084, stack(0x0000008afa700000,0x0000008afa800000) (1024K)]
+  0x00000270f9f82da0 JavaThread "Cache worker for execution history cache (D:\My projects\loanbook-final\.gradle\9.3.1\executionHistory)"        [_thread_blocked, id=22740, stack(0x0000008afa800000,0x0000008afa900000) (1024K)]
+  0x00000270fecf25d0 JavaThread "Unconstrained build operations Thread 7"        [_thread_blocked, id=43176, stack(0x0000008afaa00000,0x0000008afab00000) (1024K)]
+  0x00000270fecf3980 JavaThread "Unconstrained build operations Thread 8"        [_thread_blocked, id=33572, stack(0x0000008af9d00000,0x0000008af9e00000) (1024K)]
+  0x00000270fecf4010 JavaThread "Unconstrained build operations Thread 9"        [_thread_blocked, id=21836, stack(0x0000008afab00000,0x0000008afac00000) (1024K)]
+  0x00000270fecf4d30 JavaThread "Unconstrained build operations Thread 10"        [_thread_blocked, id=28080, stack(0x0000008afac00000,0x0000008afad00000) (1024K)]
+  0x00000270fecf81b0 JavaThread "WorkerExecutor Queue"              [_thread_in_Java, id=40876, stack(0x0000008afae00000,0x0000008afaf00000) (1024K)]
+  0x00000270fecf8ed0 JavaThread "Java2D Disposer"            daemon [_thread_blocked, id=27604, stack(0x0000008afa900000,0x0000008afaa00000) (1024K)]
+  0x00000270fecf9560 JavaThread "AWT-Windows"                daemon [_thread_in_native, id=40440, stack(0x0000008afaf00000,0x0000008afb000000) (1024K)]
+  0x00000270fecf7490 JavaThread "DefaultDispatcher-worker-1" daemon [_thread_blocked, id=29876, stack(0x0000008afb100000,0x0000008afb200000) (1024K)]
+  0x00000270fecf8840 JavaThread "DefaultDispatcher-worker-2" daemon [_thread_blocked, id=12804, stack(0x0000008afb200000,0x0000008afb300000) (1024K)]
+  0x00000270ff829e70 JavaThread "DefaultDispatcher-worker-3" daemon [_thread_blocked, id=42720, stack(0x0000008afb300000,0x0000008afb400000) (1024K)]
+  0x00000270ff82c5d0 JavaThread "Periodic tasks thread"      daemon [_thread_blocked, id=28952, stack(0x0000008afb400000,0x0000008afb500000) (1024K)]
+  0x00000270ff82d980 JavaThread "ApplicationImpl pooled thread 1"        [_thread_blocked, id=32568, stack(0x0000008afb500000,0x0000008afb600000) (1024K)]
+  0x00000270f97bef80 JavaThread "ForkJoinPool.commonPool-worker-1" daemon [_thread_blocked, id=14064, stack(0x0000008afb600000,0x0000008afb700000) (1024K)]
+  0x00000270fd334680 JavaThread "ForkJoinPool.commonPool-worker-2" daemon [_thread_blocked, id=31116, stack(0x0000008afb000000,0x0000008afb100000) (1024K)]
+  0x000002708123edc0 JavaThread "C2 CompilerThread1"         daemon [_thread_in_native, id=19068, stack(0x0000008afad00000,0x0000008afae00000) (1024K)]
+=>0x000002708123f490 JavaThread "C2 CompilerThread2"         daemon [_thread_in_native, id=6752, stack(0x0000008afb700000,0x0000008afb800000) (1024K)]
+Total: 60
+
+Other Threads:
+  0x00000270ecc7bbf0 VMThread "VM Thread"                           [id=42056, stack(0x0000008af7c00000,0x0000008af7d00000) (1024K)]
+  0x00000270ecc3ca00 WatcherThread "VM Periodic Task Thread"        [id=11452, stack(0x0000008af7b00000,0x0000008af7c00000) (1024K)]
+Total: 2
+
+Threads with active compile tasks:
+C2 CompilerThread0  46959 18024       4       ksp.org.jetbrains.kotlin.load.kotlin.header.ReadKotlinClassHeaderAnnotationVisitor$CollectStringArrayAnnotationVisitor::visit (22 bytes)
+C2 CompilerThread1  46959 18006 %     4       ksp.org.jetbrains.kotlin.cli.jvm.index.JvmDependenciesIndexImpl::searchClasses @ 205 (520 bytes)
+C2 CompilerThread2  46959 17910       4       ksp.org.jetbrains.kotlin.metadata.ProtoBuf$Function::isInitialized (387 bytes)
+Total: 3
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x00000000e0000000, size: 512 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) not mapped
+Compressed class space mapped at: 0x0000000100000000-0x000000010a000000, reserved size: 167772160
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 3, Narrow klass range: 0x10a000000
+
+GC Precious Log:
+ CardTable entry size: 512
+ CPUs: 12 total, 12 available
+ Memory: 16087M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (32-bit)
+ Heap Min Capacity: 8M
+ Heap Initial Capacity: 252M
+ Heap Max Capacity: 512M
+ Pre-touch: Disabled
+
+Heap:
+ def new generation   total 91584K, used 6990K [0x00000000e0000000, 0x00000000e6360000, 0x00000000eaaa0000)
+  eden space 81408K,   8% used [0x00000000e0000000, 0x00000000e06d3bd0, 0x00000000e4f80000)
+  from space 10176K,   0% used [0x00000000e4f80000, 0x00000000e4f80000, 0x00000000e5970000)
+  to   space 10176K,   0% used [0x00000000e5970000, 0x00000000e5970000, 0x00000000e6360000)
+ tenured generation   total 255576K, used 153343K [0x00000000eaaa0000, 0x00000000fa436000, 0x0000000100000000)
+   the space 255576K,  59% used [0x00000000eaaa0000, 0x00000000f405fd18, 0x00000000f405fe00, 0x00000000fa436000)
+ Metaspace       used 168165K, committed 170496K, reserved 360448K
+  class space    used 22333K, committed 23488K, reserved 163840K
+
+Card table byte_map: [0x00000270ec9a0000,0x00000270ecab0000] _byte_map_base: 0x00000270ec2a0000
+
+Polling page: 0x00000270eafa0000
+
+Metaspace:
+
+Usage:
+  Non-class:    142.41 MB used.
+      Class:     21.81 MB used.
+       Both:    164.22 MB used.
+
+Virtual space:
+  Non-class space:      192.00 MB reserved,     143.56 MB ( 75%) committed,  3 nodes.
+      Class space:      160.00 MB reserved,      22.94 MB ( 14%) committed,  1 nodes.
+             Both:      352.00 MB reserved,     166.50 MB ( 47%) committed. 
+
+Chunk freelists:
+   Non-Class:  15.95 MB
+       Class:  8.98 MB
+        Both:  24.94 MB
+
+MaxMetaspaceSize: 192.00 MB
+CompressedClassSpaceSize: 160.00 MB
+Initial GC threshold: 21.00 MB
+Current GC threshold: 192.00 MB
+CDS: off
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+ - use_allocation_guard: 0.
+
+
+Internal statistics:
+
+num_allocs_failed_limit: 9.
+num_arena_births: 4366.
+num_arena_deaths: 0.
+num_vsnodes_births: 4.
+num_vsnodes_deaths: 0.
+num_space_committed: 2661.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 9.
+num_chunks_taken_from_freelist: 11009.
+num_chunk_merges: 6.
+num_chunk_splits: 7633.
+num_chunks_enlarged: 5380.
+num_inconsistent_stats: 0.
+
+CodeCache: size=65536Kb used=31330Kb max_used=33322Kb free=34205Kb
+ bounds [0x00000270f02c0000, 0x00000270f23e0000, 0x00000270f42c0000]
+ total_blobs=11531, nmethods=10476, adapters=960, full_count=0
+Compilation: enabled, stopped_count=0, restarted_count=0
+
+Compilation events (20 events):
+Event: 46.874 Thread 0x00000270ecd168c0 17994       3       ksp.org.jetbrains.kotlin.fir.declarations.ImplicitReceiverUtilsKt::asTowerDataElement (22 bytes)
+Event: 46.875 Thread 0x00000270ecd168c0 nmethod 17994 0x00000270f07aed90 code [0x00000270f07aefc0, 0x00000270f07af618]
+Event: 46.875 Thread 0x00000270ecd168c0 17995       3       ksp.org.jetbrains.kotlin.fir.declarations.FirTowerDataElement::<init> (32 bytes)
+Event: 46.875 Thread 0x00000270ecd168c0 nmethod 17995 0x00000270f0406710 code [0x00000270f04068c0, 0x00000270f0406b58]
+Event: 46.875 Thread 0x00000270ecd168c0 17996       3       ksp.org.jetbrains.kotlin.fir.declarations.FirTowerDataElement::<init> (32 bytes)
+Event: 46.875 Thread 0x00000270ecd168c0 nmethod 17996 0x00000270f06e7490 code [0x00000270f06e7640, 0x00000270f06e7800]
+Event: 46.875 Thread 0x00000270ecd168c0 17992       3       ksp.org.jetbrains.kotlin.fir.resolve.transformers.body.resolve.FirAbstractBodyResolveTransformer::<init> (12 bytes)
+Event: 46.876 Thread 0x00000270ecd168c0 nmethod 17992 0x00000270f0f6e090 code [0x00000270f0f6e2c0, 0x00000270f0f6e890]
+Event: 46.876 Thread 0x00000270ecd168c0 17993       3       ksp.org.jetbrains.kotlin.fir.util.BaseMultimap::<init> (19 bytes)
+Event: 46.877 Thread 0x00000270ecd168c0 nmethod 17993 0x00000270f0883210 code [0x00000270f08833e0, 0x00000270f0883748]
+Event: 46.888 Thread 0x000002708123edc0 17997       4       ksp.org.jetbrains.kotlin.name.ClassId::equals (68 bytes)
+Event: 46.889 Thread 0x00000270ecd168c0 17998       3       ksp.it.unimi.dsi.fastutil.objects.ObjectOpenHashSet::rehash (133 bytes)
+Event: 46.891 Thread 0x00000270ecd168c0 nmethod 17998 0x00000270f09deb90 code [0x00000270f09dedc0, 0x00000270f09df748]
+Event: 46.893 Thread 0x00000270ecd168c0 17999       3       ksp.org.jetbrains.kotlin.metadata.ProtoBuf$Property::hasReturnType (18 bytes)
+Event: 46.893 Thread 0x00000270ecd168c0 nmethod 17999 0x00000270f11c7710 code [0x00000270f11c78a0, 0x00000270f11c7a08]
+Event: 46.894 Thread 0x00000270ecd168c0 18000   !   3       ksp.org.jetbrains.kotlin.metadata.jvm.JvmProtoBuf$StringTableTypes::<init> (495 bytes)
+Event: 46.894 Thread 0x000002708123edc0 nmethod 17997 0x00000270f13cf890 code [0x00000270f13cfa60, 0x00000270f13cfd58]
+Event: 46.895 Thread 0x000002708123edc0 18001 %     4       ksp.org.jetbrains.org.objectweb.asm.ClassReader::<init> @ 76 (339 bytes)
+Event: 46.899 Thread 0x00000270ecd11300 18002 %     4       ksp.org.jetbrains.org.objectweb.asm.ClassReader::getFirstAttributeOffset @ 85 (136 bytes)
+Event: 46.901 Thread 0x00000270ecd168c0 nmethod 18000 0x00000270f0cad810 code [0x00000270f0cadde0, 0x00000270f0cb1680]
+
+GC Heap History (20 events):
+Event: 34.859 GC heap before
+{Heap before GC invocations=35 (full 6):
+ def new generation   total 77632K, used 73045K [0x00000000e0000000, 0x00000000e5430000, 0x00000000eaaa0000)
+  eden space 69056K, 100% used [0x00000000e0000000, 0x00000000e4370000, 0x00000000e4370000)
+  from space 8576K,  46% used [0x00000000e4370000, 0x00000000e4755708, 0x00000000e4bd0000)
+  to   space 8576K,   0% used [0x00000000e4bd0000, 0x00000000e4bd0000, 0x00000000e5430000)
+ tenured generation   total 172032K, used 97585K [0x00000000eaaa0000, 0x00000000f52a0000, 0x0000000100000000)
+   the space 172032K,  56% used [0x00000000eaaa0000, 0x00000000f09ec520, 0x00000000f09ec600, 0x00000000f52a0000)
+ Metaspace       used 113814K, committed 115968K, reserved 294912K
+  class space    used 15865K, committed 16896K, reserved 163840K
+}
+Event: 34.877 GC heap after
+{Heap after GC invocations=36 (full 6):
+ def new generation   total 77632K, used 4281K [0x00000000e0000000, 0x00000000e5430000, 0x00000000eaaa0000)
+  eden space 69056K,   0% used [0x00000000e0000000, 0x00000000e0000000, 0x00000000e4370000)
+  from space 8576K,  49% used [0x00000000e4bd0000, 0x00000000e4ffe5d8, 0x00000000e5430000)
+  to   space 8576K,   0% used [0x00000000e4370000, 0x00000000e4370000, 0x00000000e4bd0000)
+ tenured generation   total 172032K, used 97585K [0x00000000eaaa0000, 0x00000000f52a0000, 0x0000000100000000)
+   the space 172032K,  56% used [0x00000000eaaa0000, 0x00000000f09ec520, 0x00000000f09ec600, 0x00000000f52a0000)
+ Metaspace       used 113814K, committed 115968K, reserved 294912K
+  class space    used 15865K, committed 16896K, reserved 163840K
+}
+Event: 35.399 GC heap before
+{Heap before GC invocations=36 (full 6):
+ def new generation   total 77632K, used 73337K [0x00000000e0000000, 0x00000000e5430000, 0x00000000eaaa0000)
+  eden space 69056K, 100% used [0x00000000e0000000, 0x00000000e4370000, 0x00000000e4370000)
+  from space 8576K,  49% used [0x00000000e4bd0000, 0x00000000e4ffe5d8, 0x00000000e5430000)
+  to   space 8576K,   0% used [0x00000000e4370000, 0x00000000e4370000, 0x00000000e4bd0000)
+ tenured generation   total 172032K, used 97585K [0x00000000eaaa0000, 0x00000000f52a0000, 0x0000000100000000)
+   the space 172032K,  56% used [0x00000000eaaa0000, 0x00000000f09ec520, 0x00000000f09ec600, 0x00000000f52a0000)
+ Metaspace       used 114033K, committed 116096K, reserved 294912K
+  class space    used 15915K, committed 16896K, reserved 163840K
+}
+Event: 35.587 GC heap after
+{Heap after GC invocations=37 (full 6):
+ def new generation   total 77632K, used 8575K [0x00000000e0000000, 0x00000000e5430000, 0x00000000eaaa0000)
+  eden space 69056K,   0% used [0x00000000e0000000, 0x00000000e0000000, 0x00000000e4370000)
+  from space 8576K,  99% used [0x00000000e4370000, 0x00000000e4bcfff8, 0x00000000e4bd0000)
+  to   space 8576K,   0% used [0x00000000e4bd0000, 0x00000000e4bd0000, 0x00000000e5430000)
+ tenured generation   total 172032K, used 129052K [0x00000000eaaa0000, 0x00000000f52a0000, 0x0000000100000000)
+   the space 172032K,  75% used [0x00000000eaaa0000, 0x00000000f28a73d8, 0x00000000f28a7400, 0x00000000f52a0000)
+ Metaspace       used 114033K, committed 116096K, reserved 294912K
+  class space    used 15915K, committed 16896K, reserved 163840K
+}
+Event: 36.545 GC heap before
+{Heap before GC invocations=37 (full 6):
+ def new generation   total 77632K, used 77601K [0x00000000e0000000, 0x00000000e5430000, 0x00000000eaaa0000)
+  eden space 69056K,  99% used [0x00000000e0000000, 0x00000000e43684d8, 0x00000000e4370000)
+  from space 8576K,  99% used [0x00000000e4370000, 0x00000000e4bcfff8, 0x00000000e4bd0000)
+  to   space 8576K,   0% used [0x00000000e4bd0000, 0x00000000e4bd0000, 0x00000000e5430000)
+ tenured generation   total 172032K, used 129052K [0x00000000eaaa0000, 0x00000000f52a0000, 0x0000000100000000)
+   the space 172032K,  75% used [0x00000000eaaa0000, 0x00000000f28a73d8, 0x00000000f28a7400, 0x00000000f52a0000)
+ Metaspace       used 117525K, committed 119680K, reserved 294912K
+  class space    used 16261K, committed 17280K, reserved 163840K
+}
+Event: 36.576 GC heap after
+{Heap after GC invocations=38 (full 6):
+ def new generation   total 77632K, used 8296K [0x00000000e0000000, 0x00000000e5430000, 0x00000000eaaa0000)
+  eden space 69056K,   0% used [0x00000000e0000000, 0x00000000e0000000, 0x00000000e4370000)
+  from space 8576K,  96% used [0x00000000e4bd0000, 0x00000000e53ea3b8, 0x00000000e5430000)
+  to   space 8576K,   0% used [0x00000000e4370000, 0x00000000e4370000, 0x00000000e4bd0000)
+ tenured generation   total 172032K, used 131984K [0x00000000eaaa0000, 0x00000000f52a0000, 0x0000000100000000)
+   the space 172032K,  76% used [0x00000000eaaa0000, 0x00000000f2b842c0, 0x00000000f2b84400, 0x00000000f52a0000)
+ Metaspace       used 117525K, committed 119680K, reserved 294912K
+  class space    used 16261K, committed 17280K, reserved 163840K
+}
+Event: 37.665 GC heap before
+{Heap before GC invocations=38 (full 6):
+ def new generation   total 77632K, used 56528K [0x00000000e0000000, 0x00000000e5430000, 0x00000000eaaa0000)
+  eden space 69056K,  69% used [0x00000000e0000000, 0x00000000e2f19e40, 0x00000000e4370000)
+  from space 8576K,  96% used [0x00000000e4bd0000, 0x00000000e53ea3b8, 0x00000000e5430000)
+  to   space 8576K,   0% used [0x00000000e4370000, 0x00000000e4370000, 0x00000000e4bd0000)
+ tenured generation   total 172032K, used 131984K [0x00000000eaaa0000, 0x00000000f52a0000, 0x0000000100000000)
+   the space 172032K,  76% used [0x00000000eaaa0000, 0x00000000f2b842c0, 0x00000000f2b84400, 0x00000000f52a0000)
+ Metaspace       used 130689K, committed 132864K, reserved 294912K
+  class space    used 18153K, committed 19200K, reserved 163840K
+}
+Event: 38.024 GC heap after
+{Heap after GC invocations=39 (full 7):
+ def new generation   total 90496K, used 0K [0x00000000e0000000, 0x00000000e6230000, 0x00000000eaaa0000)
+  eden space 80448K,   0% used [0x00000000e0000000, 0x00000000e0000000, 0x00000000e4e90000)
+  from space 10048K,   0% used [0x00000000e4e90000, 0x00000000e4e90000, 0x00000000e5860000)
+  to   space 10048K,   0% used [0x00000000e5860000, 0x00000000e5860000, 0x00000000e6230000)
+ tenured generation   total 200672K, used 120402K [0x00000000eaaa0000, 0x00000000f6e98000, 0x0000000100000000)
+   the space 200672K,  59% used [0x00000000eaaa0000, 0x00000000f2034980, 0x00000000f2034a00, 0x00000000f6e98000)
+ Metaspace       used 130689K, committed 132864K, reserved 294912K
+  class space    used 18153K, committed 19200K, reserved 163840K
+}
+Event: 39.631 GC heap before
+{Heap before GC invocations=39 (full 7):
+ def new generation   total 90496K, used 80448K [0x00000000e0000000, 0x00000000e6230000, 0x00000000eaaa0000)
+  eden space 80448K, 100% used [0x00000000e0000000, 0x00000000e4e90000, 0x00000000e4e90000)
+  from space 10048K,   0% used [0x00000000e4e90000, 0x00000000e4e90000, 0x00000000e5860000)
+  to   space 10048K,   0% used [0x00000000e5860000, 0x00000000e5860000, 0x00000000e6230000)
+ tenured generation   total 200672K, used 120402K [0x00000000eaaa0000, 0x00000000f6e98000, 0x0000000100000000)
+   the space 200672K,  59% used [0x00000000eaaa0000, 0x00000000f2034980, 0x00000000f2034a00, 0x00000000f6e98000)
+ Metaspace       used 139895K, committed 142144K, reserved 294912K
+  class space    used 19219K, committed 20288K, reserved 163840K
+}
+Event: 39.680 GC heap after
+{Heap after GC invocations=40 (full 7):
+ def new generation   total 90496K, used 10048K [0x00000000e0000000, 0x00000000e6230000, 0x00000000eaaa0000)
+  eden space 80448K,   0% used [0x00000000e0000000, 0x00000000e0000000, 0x00000000e4e90000)
+  from space 10048K, 100% used [0x00000000e5860000, 0x00000000e6230000, 0x00000000e6230000)
+  to   space 10048K,   0% used [0x00000000e4e90000, 0x00000000e4e90000, 0x00000000e5860000)
+ tenured generation   total 200672K, used 123886K [0x00000000eaaa0000, 0x00000000f6e98000, 0x0000000100000000)
+   the space 200672K,  61% used [0x00000000eaaa0000, 0x00000000f239b808, 0x00000000f239ba00, 0x00000000f6e98000)
+ Metaspace       used 139895K, committed 142144K, reserved 294912K
+  class space    used 19219K, committed 20288K, reserved 163840K
+}
+Event: 40.776 GC heap before
+{Heap before GC invocations=40 (full 7):
+ def new generation   total 90496K, used 37140K [0x00000000e0000000, 0x00000000e6230000, 0x00000000eaaa0000)
+  eden space 80448K,  33% used [0x00000000e0000000, 0x00000000e1a75070, 0x00000000e4e90000)
+  from space 10048K, 100% used [0x00000000e5860000, 0x00000000e6230000, 0x00000000e6230000)
+  to   space 10048K,   0% used [0x00000000e4e90000, 0x00000000e4e90000, 0x00000000e5860000)
+ tenured generation   total 200672K, used 123886K [0x00000000eaaa0000, 0x00000000f6e98000, 0x0000000100000000)
+   the space 200672K,  61% used [0x00000000eaaa0000, 0x00000000f239b808, 0x00000000f239ba00, 0x00000000f6e98000)
+ Metaspace       used 142116K, committed 144320K, reserved 294912K
+  class space    used 19422K, committed 20480K, reserved 163840K
+}
+Event: 41.206 GC heap after
+{Heap after GC invocations=41 (full 8):
+ def new generation   total 91584K, used 0K [0x00000000e0000000, 0x00000000e6360000, 0x00000000eaaa0000)
+  eden space 81408K,   0% used [0x00000000e0000000, 0x00000000e0000000, 0x00000000e4f80000)
+  from space 10176K,   0% used [0x00000000e4f80000, 0x00000000e4f80000, 0x00000000e5970000)
+  to   space 10176K,   0% used [0x00000000e5970000, 0x00000000e5970000, 0x00000000e6360000)
+ tenured generation   total 203032K, used 121818K [0x00000000eaaa0000, 0x00000000f70e6000, 0x0000000100000000)
+   the space 203032K,  59% used [0x00000000eaaa0000, 0x00000000f2196a78, 0x00000000f2196c00, 0x00000000f70e6000)
+ Metaspace       used 142116K, committed 144320K, reserved 294912K
+  class space    used 19422K, committed 20480K, reserved 163840K
+}
+Event: 42.437 GC heap before
+{Heap before GC invocations=41 (full 8):
+ def new generation   total 91584K, used 81408K [0x00000000e0000000, 0x00000000e6360000, 0x00000000eaaa0000)
+  eden space 81408K, 100% used [0x00000000e0000000, 0x00000000e4f80000, 0x00000000e4f80000)
+  from space 10176K,   0% used [0x00000000e4f80000, 0x00000000e4f80000, 0x00000000e5970000)
+  to   space 10176K,   0% used [0x00000000e5970000, 0x00000000e5970000, 0x00000000e6360000)
+ tenured generation   total 203032K, used 121818K [0x00000000eaaa0000, 0x00000000f70e6000, 0x0000000100000000)
+   the space 203032K,  59% used [0x00000000eaaa0000, 0x00000000f2196a78, 0x00000000f2196c00, 0x00000000f70e6000)
+ Metaspace       used 149546K, committed 151808K, reserved 294912K
+  class space    used 20292K, committed 21440K, reserved 163840K
+}
+Event: 42.467 GC heap after
+{Heap after GC invocations=42 (full 8):
+ def new generation   total 91584K, used 8525K [0x00000000e0000000, 0x00000000e6360000, 0x00000000eaaa0000)
+  eden space 81408K,   0% used [0x00000000e0000000, 0x00000000e0000000, 0x00000000e4f80000)
+  from space 10176K,  83% used [0x00000000e5970000, 0x00000000e61c37a8, 0x00000000e6360000)
+  to   space 10176K,   0% used [0x00000000e4f80000, 0x00000000e4f80000, 0x00000000e5970000)
+ tenured generation   total 203032K, used 121818K [0x00000000eaaa0000, 0x00000000f70e6000, 0x0000000100000000)
+   the space 203032K,  59% used [0x00000000eaaa0000, 0x00000000f2196a78, 0x00000000f2196c00, 0x00000000f70e6000)
+ Metaspace       used 149546K, committed 151808K, reserved 294912K
+  class space    used 20292K, committed 21440K, reserved 163840K
+}
+Event: 44.228 GC heap before
+{Heap before GC invocations=42 (full 8):
+ def new generation   total 91584K, used 89933K [0x00000000e0000000, 0x00000000e6360000, 0x00000000eaaa0000)
+  eden space 81408K, 100% used [0x00000000e0000000, 0x00000000e4f80000, 0x00000000e4f80000)
+  from space 10176K,  83% used [0x00000000e5970000, 0x00000000e61c37a8, 0x00000000e6360000)
+  to   space 10176K,   0% used [0x00000000e4f80000, 0x00000000e4f80000, 0x00000000e5970000)
+ tenured generation   total 203032K, used 121818K [0x00000000eaaa0000, 0x00000000f70e6000, 0x0000000100000000)
+   the space 203032K,  59% used [0x00000000eaaa0000, 0x00000000f2196a78, 0x00000000f2196c00, 0x00000000f70e6000)
+ Metaspace       used 163260K, committed 165568K, reserved 360448K
+  class space    used 21855K, committed 22976K, reserved 163840K
+}
+Event: 44.272 GC heap after
+{Heap after GC invocations=43 (full 8):
+ def new generation   total 91584K, used 7691K [0x00000000e0000000, 0x00000000e6360000, 0x00000000eaaa0000)
+  eden space 81408K,   0% used [0x00000000e0000000, 0x00000000e0000000, 0x00000000e4f80000)
+  from space 10176K,  75% used [0x00000000e4f80000, 0x00000000e5702db0, 0x00000000e5970000)
+  to   space 10176K,   0% used [0x00000000e5970000, 0x00000000e5970000, 0x00000000e6360000)
+ tenured generation   total 203032K, used 130142K [0x00000000eaaa0000, 0x00000000f70e6000, 0x0000000100000000)
+   the space 203032K,  64% used [0x00000000eaaa0000, 0x00000000f29b7b88, 0x00000000f29b7c00, 0x00000000f70e6000)
+ Metaspace       used 163260K, committed 165568K, reserved 360448K
+  class space    used 21855K, committed 22976K, reserved 163840K
+}
+Event: 44.650 GC heap before
+{Heap before GC invocations=43 (full 8):
+ def new generation   total 91584K, used 31794K [0x00000000e0000000, 0x00000000e6360000, 0x00000000eaaa0000)
+  eden space 81408K,  29% used [0x00000000e0000000, 0x00000000e1789df0, 0x00000000e4f80000)
+  from space 10176K,  75% used [0x00000000e4f80000, 0x00000000e5702db0, 0x00000000e5970000)
+  to   space 10176K,   0% used [0x00000000e5970000, 0x00000000e5970000, 0x00000000e6360000)
+ tenured generation   total 203032K, used 130142K [0x00000000eaaa0000, 0x00000000f70e6000, 0x0000000100000000)
+   the space 203032K,  64% used [0x00000000eaaa0000, 0x00000000f29b7b88, 0x00000000f29b7c00, 0x00000000f70e6000)
+ Metaspace       used 166259K, committed 168576K, reserved 360448K
+  class space    used 22168K, committed 23296K, reserved 163840K
+}
+Event: 45.100 GC heap after
+{Heap after GC invocations=44 (full 9):
+ def new generation   total 91584K, used 0K [0x00000000e0000000, 0x00000000e6360000, 0x00000000eaaa0000)
+  eden space 81408K,   0% used [0x00000000e0000000, 0x00000000e0000000, 0x00000000e4f80000)
+  from space 10176K,   0% used [0x00000000e4f80000, 0x00000000e4f80000, 0x00000000e5970000)
+  to   space 10176K,   0% used [0x00000000e5970000, 0x00000000e5970000, 0x00000000e6360000)
+ tenured generation   total 232456K, used 139471K [0x00000000eaaa0000, 0x00000000f8da2000, 0x0000000100000000)
+   the space 232456K,  59% used [0x00000000eaaa0000, 0x00000000f32d3d20, 0x00000000f32d3e00, 0x00000000f8da2000)
+ Metaspace       used 166259K, committed 168576K, reserved 360448K
+  class space    used 22168K, committed 23296K, reserved 163840K
+}
+Event: 46.364 GC heap before
+{Heap before GC invocations=44 (full 9):
+ def new generation   total 91584K, used 52391K [0x00000000e0000000, 0x00000000e6360000, 0x00000000eaaa0000)
+  eden space 81408K,  64% used [0x00000000e0000000, 0x00000000e3329ef8, 0x00000000e4f80000)
+  from space 10176K,   0% used [0x00000000e4f80000, 0x00000000e4f80000, 0x00000000e5970000)
+  to   space 10176K,   0% used [0x00000000e5970000, 0x00000000e5970000, 0x00000000e6360000)
+ tenured generation   total 232456K, used 139471K [0x00000000eaaa0000, 0x00000000f8da2000, 0x0000000100000000)
+   the space 232456K,  59% used [0x00000000eaaa0000, 0x00000000f32d3d20, 0x00000000f32d3e00, 0x00000000f8da2000)
+ Metaspace       used 168149K, committed 170496K, reserved 360448K
+  class space    used 22332K, committed 23488K, reserved 163840K
+}
+Event: 46.864 GC heap after
+{Heap after GC invocations=45 (full 10):
+ def new generation   total 91584K, used 0K [0x00000000e0000000, 0x00000000e6360000, 0x00000000eaaa0000)
+  eden space 81408K,   0% used [0x00000000e0000000, 0x00000000e0000000, 0x00000000e4f80000)
+  from space 10176K,   0% used [0x00000000e4f80000, 0x00000000e4f80000, 0x00000000e5970000)
+  to   space 10176K,   0% used [0x00000000e5970000, 0x00000000e5970000, 0x00000000e6360000)
+ tenured generation   total 255576K, used 153343K [0x00000000eaaa0000, 0x00000000fa436000, 0x0000000100000000)
+   the space 255576K,  59% used [0x00000000eaaa0000, 0x00000000f405fd18, 0x00000000f405fe00, 0x00000000fa436000)
+ Metaspace       used 168149K, committed 170496K, reserved 360448K
+  class space    used 22332K, committed 23488K, reserved 163840K
+}
+
+Dll operation events (3 events):
+Event: 0.008 Loaded shared library D:\Android_studio\Setup_AS\jbr\bin\java.dll
+Event: 0.012 Loaded shared library D:\Android_studio\Setup_AS\jbr\bin\zip.dll
+Event: 0.646 Loaded shared library D:\Android_studio\Setup_AS\jbr\bin\verify.dll
+
+Deoptimization events (20 events):
+Event: 46.276 Thread 0x00000270fecf81b0 Uncommon trap: trap_request=0xffffffde fr.pc=0x00000270f21a9bec relative=0x000000000000146c
+Event: 46.276 Thread 0x00000270fecf81b0 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00000270f21a9bec method=ksp.org.jetbrains.kotlin.fir.deserialization.AbstractFirDeserializedSymbolProvider.getClassLikeSymbolByClassId(Lksp/org/jetbrains/kotlin/name/ClassId;)Lksp/org/jetbrains
+Event: 46.276 Thread 0x00000270fecf81b0 DEOPT PACKING pc=0x00000270f21a9bec sp=0x0000008afaef9fb0
+Event: 46.276 Thread 0x00000270fecf81b0 DEOPT UNPACKING pc=0x00000270f0313aa2 sp=0x0000008afaef9f68 mode 2
+Event: 46.284 Thread 0x00000270fecf81b0 Uncommon trap: trap_request=0xffffff3d fr.pc=0x00000270f1634e38 relative=0x0000000000000278
+Event: 46.284 Thread 0x00000270fecf81b0 Uncommon trap: reason=unstable_fused_if action=reinterpret pc=0x00000270f1634e38 method=java.lang.CharacterDataLatin1.equalsIgnoreCase(BB)Z @ 16 c2
+Event: 46.284 Thread 0x00000270fecf81b0 DEOPT PACKING pc=0x00000270f1634e38 sp=0x0000008afaef8210
+Event: 46.284 Thread 0x00000270fecf81b0 DEOPT UNPACKING pc=0x00000270f0313aa2 sp=0x0000008afaef8098 mode 2
+Event: 46.290 Thread 0x00000270fecf81b0 Uncommon trap: trap_request=0xffffff45 fr.pc=0x00000270f109debc relative=0x00000000000006bc
+Event: 46.290 Thread 0x00000270fecf81b0 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00000270f109debc method=ksp.com.intellij.psi.stubs.StubList.findChildStubByType(ILksp/com/intellij/psi/tree/IElementType;)Lksp/com/intellij/psi/stubs/StubElement; @ 33 c2
+Event: 46.290 Thread 0x00000270fecf81b0 DEOPT PACKING pc=0x00000270f109debc sp=0x0000008afaef8350
+Event: 46.290 Thread 0x00000270fecf81b0 DEOPT UNPACKING pc=0x00000270f0313aa2 sp=0x0000008afaef8300 mode 2
+Event: 46.300 Thread 0x00000270fecf81b0 Uncommon trap: trap_request=0xffffffde fr.pc=0x00000270f21a9bec relative=0x000000000000146c
+Event: 46.300 Thread 0x00000270fecf81b0 Uncommon trap: reason=class_check action=maybe_recompile pc=0x00000270f21a9bec method=ksp.org.jetbrains.kotlin.fir.deserialization.AbstractFirDeserializedSymbolProvider.getClassLikeSymbolByClassId(Lksp/org/jetbrains/kotlin/name/ClassId;)Lksp/org/jetbrains
+Event: 46.300 Thread 0x00000270fecf81b0 DEOPT PACKING pc=0x00000270f21a9bec sp=0x0000008afaef9b70
+Event: 46.300 Thread 0x00000270fecf81b0 DEOPT UNPACKING pc=0x00000270f0313aa2 sp=0x0000008afaef9b28 mode 2
+Event: 46.346 Thread 0x00000270fecf81b0 Uncommon trap: trap_request=0xffffff45 fr.pc=0x00000270f085b7e0 relative=0x00000000000003e0
+Event: 46.346 Thread 0x00000270fecf81b0 Uncommon trap: reason=unstable_if action=reinterpret pc=0x00000270f085b7e0 method=kotlin.Pair.hashCode()I @ 27 c2
+Event: 46.346 Thread 0x00000270fecf81b0 DEOPT PACKING pc=0x00000270f085b7e0 sp=0x0000008afaefcc50
+Event: 46.346 Thread 0x00000270fecf81b0 DEOPT UNPACKING pc=0x00000270f0313aa2 sp=0x0000008afaefcbe8 mode 2
+
+Classes loaded (20 events):
+Event: 43.804 Loading class jdk/jfr/internal/EventControl$NamedControl
+Event: 43.804 Loading class jdk/jfr/internal/EventControl$NamedControl done
+Event: 43.805 Loading class jdk/jfr/internal/settings/BooleanValue
+Event: 43.805 Loading class jdk/jfr/internal/settings/BooleanValue done
+Event: 43.806 Loading class jdk/jfr/internal/periodic/JVMEventTask
+Event: 43.806 Loading class jdk/jfr/internal/periodic/EventTask
+Event: 43.806 Loading class jdk/jfr/internal/periodic/EventTask done
+Event: 43.806 Loading class jdk/jfr/internal/periodic/JVMEventTask done
+Event: 43.819 Loading class jdk/jfr/internal/MirrorEvent
+Event: 43.819 Loading class jdk/jfr/internal/MirrorEvent done
+Event: 43.822 Loading class jdk/jfr/internal/event/EventConfiguration
+Event: 43.822 Loading class jdk/jfr/internal/event/EventConfiguration done
+Event: 43.823 Loading class java/lang/annotation/Repeatable
+Event: 43.823 Loading class java/lang/annotation/Repeatable done
+Event: 43.829 Loading class jdk/jfr/SettingDefinition
+Event: 43.829 Loading class jdk/jfr/SettingDefinition done
+Event: 44.097 Loading class java/nio/channels/NonWritableChannelException
+Event: 44.097 Loading class java/nio/channels/NonWritableChannelException done
+Event: 44.108 Loading class java/util/stream/SortedOps$RefSortingSink
+Event: 44.108 Loading class java/util/stream/SortedOps$RefSortingSink done
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (20 events):
+Event: 43.521 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e35940}> (0x00000000e2e35940) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.521 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e36968}> (0x00000000e2e36968) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.521 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e379a8}> (0x00000000e2e379a8) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.521 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e389c8}> (0x00000000e2e389c8) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.522 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e399f0}> (0x00000000e2e399f0) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.522 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e3aa10}> (0x00000000e2e3aa10) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.522 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e3ba00}> (0x00000000e2e3ba00) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.522 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e3ca08}> (0x00000000e2e3ca08) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.522 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e3d9f8}> (0x00000000e2e3d9f8) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.523 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e3e9a8}> (0x00000000e2e3e9a8) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.523 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e3f958}> (0x00000000e2e3f958) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.523 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e40940}> (0x00000000e2e40940) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.523 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e418f0}> (0x00000000e2e418f0) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.524 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e42910}> (0x00000000e2e42910) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.524 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e43950}> (0x00000000e2e43950) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.524 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e44970}> (0x00000000e2e44970) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.525 Thread 0x00000270fecf81b0 Exception <a 'sun/nio/fs/WindowsException'{0x00000000e2e45990}> (0x00000000e2e45990) 
+thrown [s\src\hotspot\share\prims\jni.cpp, line 537]
+Event: 43.781 Thread 0x00000270fecf81b0 Exception <a 'java/lang/NoSuchMethodError'{0x00000000e3c56e40}: 'long java.lang.invoke.DirectMethodHandle$Holder.invokeVirtual(java.lang.Object, java.lang.Object)'> (0x00000000e3c56e40) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 784]
+Event: 44.034 Thread 0x00000270fecf81b0 Exception <a 'java/lang/NoSuchMethodError'{0x00000000e48487f0}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, java.lang.Object, int, java.lang.Object)'> (0x00000000e48487f0) 
+thrown [s\src\hotspot\share\interpreter\linkResolver.cpp, line 784]
+Event: 46.346 Thread 0x00000270fecf81b0 Implicit null exception at 0x00000270f085b490 to 0x00000270f085b7c8
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (20 events):
+Event: 44.000 Executing VM operation: HandshakeAllThreads (Deoptimize)
+Event: 44.000 Executing VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 44.096 Executing VM operation: HandshakeAllThreads (Deoptimize)
+Event: 44.096 Executing VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 44.228 Executing VM operation: GenCollectForAllocation (Allocation Failure)
+Event: 44.272 Executing VM operation: GenCollectForAllocation (Allocation Failure) done
+Event: 44.532 Executing VM operation: HandshakeAllThreads (Deoptimize)
+Event: 44.532 Executing VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 44.650 Executing VM operation: GenCollectFull (CodeCache GC Threshold)
+Event: 45.100 Executing VM operation: GenCollectFull (CodeCache GC Threshold) done
+Event: 45.114 Executing VM operation: HandshakeAllThreads (Deoptimize)
+Event: 45.114 Executing VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 45.780 Executing VM operation: ICBufferFull
+Event: 45.781 Executing VM operation: ICBufferFull done
+Event: 45.824 Executing VM operation: HandshakeAllThreads (Deoptimize)
+Event: 45.824 Executing VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 46.081 Executing VM operation: ICBufferFull
+Event: 46.081 Executing VM operation: ICBufferFull done
+Event: 46.363 Executing VM operation: GenCollectFull (CodeCache GC Threshold)
+Event: 46.864 Executing VM operation: GenCollectFull (CodeCache GC Threshold) done
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (20 events):
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f2155a10
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f215fb10
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f2161090
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f216eb10
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f216ee90
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f2187110
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f2190490
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f219a390
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f21b4e10
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f21fd810
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f2201e90
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f2204590
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f220dd90
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f220fc90
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f221c890
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f223ed90
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f2242390
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f2256910
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing osr nmethod 0x00000270f225e790
+Event: 46.594 Thread 0x00000270ecc7bbf0 flushing  nmethod 0x00000270f22f5d10
+
+Events (20 events):
+Event: 39.572 Thread 0x00000270feab3460 Thread exited: 0x00000270feab3460
+Event: 39.572 Thread 0x00000270feab5670 Thread exited: 0x00000270feab5670
+Event: 39.809 Thread 0x00000270ecd168c0 Thread added: 0x00000270feab3460
+Event: 39.907 Thread 0x00000270ecd168c0 Thread added: 0x00000270feab5670
+Event: 41.645 Thread 0x00000270fecf81b0 Thread added: 0x00000270ff82c5d0
+Event: 41.659 Thread 0x00000270fecf81b0 Thread added: 0x00000270ff82d980
+Event: 41.737 Thread 0x00000270feab5670 Thread exited: 0x00000270feab5670
+Event: 41.860 Thread 0x00000270feab3460 Thread exited: 0x00000270feab3460
+Event: 42.027 Thread 0x00000270ecd168c0 Thread added: 0x00000270fdd2f410
+Event: 42.055 Thread 0x00000270ecd168c0 Thread added: 0x00000270fdd30f50
+Event: 42.202 Thread 0x00000270fecf81b0 Thread added: 0x00000270f97bef80
+Event: 42.508 Thread 0x00000270fdd30f50 Thread exited: 0x00000270fdd30f50
+Event: 42.529 Thread 0x00000270fdd2f410 Thread exited: 0x00000270fdd2f410
+Event: 42.735 Thread 0x00000270ecd168c0 Thread added: 0x00000270fdd33160
+Event: 42.853 Thread 0x00000270fecf81b0 Thread added: 0x00000270fd334680
+Event: 42.928 Thread 0x00000270fdd33160 Thread exited: 0x00000270fdd33160
+Event: 42.993 Thread 0x00000270ecd168c0 Thread added: 0x000002708123be10
+Event: 44.444 Thread 0x000002708123be10 Thread exited: 0x000002708123be10
+Event: 45.128 Thread 0x00000270ecd168c0 Thread added: 0x000002708123edc0
+Event: 45.226 Thread 0x00000270ecd168c0 Thread added: 0x000002708123f490
+
+
+Dynamic libraries:
+0x00007ff791cf0000 - 0x00007ff791cfa000 	D:\Android_studio\Setup_AS\jbr\bin\java.exe
+0x00007ffbac260000 - 0x00007ffbac4c6000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffbaae40000 - 0x00007ffbaaf09000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffba94f0000 - 0x00007ffba98ea000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffba98f0000 - 0x00007ffba9a3c000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffb81ae0000 - 0x00007ffb81afb000 	D:\Android_studio\Setup_AS\jbr\bin\VCRUNTIME140.dll
+0x00007ffb69850000 - 0x00007ffb69868000 	D:\Android_studio\Setup_AS\jbr\bin\jli.dll
+0x00007ffbaa200000 - 0x00007ffbaa3c7000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffba9db0000 - 0x00007ffba9dd7000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffb8d3b0000 - 0x00007ffb8d642000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8521_none_3e08b75ce33403b3\COMCTL32.dll
+0x00007ffbabd90000 - 0x00007ffbabdbb000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffbab610000 - 0x00007ffbab6b9000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffba9ea0000 - 0x00007ffba9fcb000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffba9a40000 - 0x00007ffba9ae3000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffbaa1b0000 - 0x00007ffbaa1e2000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ffba3aa0000 - 0x00007ffba3aac000 	D:\Android_studio\Setup_AS\jbr\bin\vcruntime140_1.dll
+0x00007ffb3ff60000 - 0x00007ffb3ffed000 	D:\Android_studio\Setup_AS\jbr\bin\msvcp140.dll
+0x00007ffb2f120000 - 0x00007ffb2fdb6000 	D:\Android_studio\Setup_AS\jbr\bin\server\jvm.dll
+0x00007ffbab880000 - 0x00007ffbab936000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffbabdc0000 - 0x00007ffbabe6a000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffbaad20000 - 0x00007ffbaae38000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffbaac90000 - 0x00007ffbaad10000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffba9350000 - 0x00007ffba93ae000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ffba5d70000 - 0x00007ffba5da6000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffb9f190000 - 0x00007ffb9f19b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffba9330000 - 0x00007ffba9344000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ffba8280000 - 0x00007ffba829b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffb81ad0000 - 0x00007ffb81ada000 	D:\Android_studio\Setup_AS\jbr\bin\jimage.dll
+0x00007ffba6b50000 - 0x00007ffba6d92000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ffbabe90000 - 0x00007ffbac213000 	C:\WINDOWS\System32\combase.dll
+0x00007ffbab430000 - 0x00007ffbab509000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffb86780000 - 0x00007ffb867bb000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ffba9b80000 - 0x00007ffba9c28000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffb7deb0000 - 0x00007ffb7debe000 	D:\Android_studio\Setup_AS\jbr\bin\instrument.dll
+0x00007ffb81a90000 - 0x00007ffb81ab0000 	D:\Android_studio\Setup_AS\jbr\bin\java.dll
+0x00007ffb7dd90000 - 0x00007ffb7dda8000 	D:\Android_studio\Setup_AS\jbr\bin\zip.dll
+0x00007ffbaa3d0000 - 0x00007ffbaab54000 	C:\WINDOWS\System32\SHELL32.dll
+0x00007ffba70e0000 - 0x00007ffba7960000 	C:\WINDOWS\SYSTEM32\windows.storage.dll
+0x00007ffbab510000 - 0x00007ffbab606000 	C:\WINDOWS\System32\SHCORE.dll
+0x00007ffbab940000 - 0x00007ffbab9a7000 	C:\WINDOWS\System32\shlwapi.dll
+0x00007ffba9410000 - 0x00007ffba9439000 	C:\WINDOWS\SYSTEM32\profapi.dll
+0x00007ffb7dcc0000 - 0x00007ffb7dcd0000 	D:\Android_studio\Setup_AS\jbr\bin\net.dll
+0x00007ffba3750000 - 0x00007ffba3879000 	C:\WINDOWS\SYSTEM32\WINHTTP.dll
+0x00007ffba87f0000 - 0x00007ffba885c000 	C:\WINDOWS\system32\mswsock.dll
+0x00007ffb72a20000 - 0x00007ffb72a36000 	D:\Android_studio\Setup_AS\jbr\bin\nio.dll
+0x00007ffb7d2f0000 - 0x00007ffb7d300000 	D:\Android_studio\Setup_AS\jbr\bin\verify.dll
+0x00007ffb34d70000 - 0x00007ffb34d97000 	C:\Users\Lokesh\.gradle\native\660c5614fbf4a5f2a75b1949f50a0caf5cd603558e7d8a26e50b933a0cfb79d1\windows-amd64\native-platform.dll
+0x00007ffb33870000 - 0x00007ffb338e7000 	C:\Users\Lokesh\.gradle\native\0.2.8\x86_64-windows-gnu\gradle-fileevents.dll
+0x00007ffb7cd20000 - 0x00007ffb7cd29000 	D:\Android_studio\Setup_AS\jbr\bin\management.dll
+0x00007ffb7ca60000 - 0x00007ffb7ca6b000 	D:\Android_studio\Setup_AS\jbr\bin\management_ext.dll
+0x00007ffbabe80000 - 0x00007ffbabe88000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ffba7d40000 - 0x00007ffba7d73000 	C:\WINDOWS\SYSTEM32\IPHLPAPI.DLL
+0x00007ffbabe70000 - 0x00007ffbabe7a000 	C:\WINDOWS\System32\NSI.dll
+0x00007ffb7d1e0000 - 0x00007ffb7d1e9000 	D:\Android_studio\Setup_AS\jbr\bin\extnet.dll
+0x00007ffba8ad0000 - 0x00007ffba8aeb000 	C:\WINDOWS\SYSTEM32\CRYPTSP.dll
+0x00007ffba81e0000 - 0x00007ffba8219000 	C:\WINDOWS\system32\rsaenh.dll
+0x00007ffba88a0000 - 0x00007ffba88d3000 	C:\WINDOWS\SYSTEM32\USERENV.dll
+0x00007ffba93e0000 - 0x00007ffba940a000 	C:\WINDOWS\SYSTEM32\bcrypt.dll
+0x00007ffba8af0000 - 0x00007ffba8afc000 	C:\WINDOWS\SYSTEM32\CRYPTBASE.dll
+0x00007ffb8a450000 - 0x00007ffb8a458000 	C:\WINDOWS\system32\wshunix.dll
+0x00007ffb31bf0000 - 0x00007ffb31d88000 	D:\Android_studio\Setup_AS\jbr\bin\awt.dll
+0x00007ffba64e0000 - 0x00007ffba650f000 	C:\WINDOWS\SYSTEM32\dwmapi.dll
+0x00007ffb9f770000 - 0x00007ffb9f7e6000 	C:\WINDOWS\SYSTEM32\OLEACC.dll
+0x00007ffb669f0000 - 0x00007ffb66a34000 	D:\Android_studio\Setup_AS\jbr\bin\nvdaControllerClient64.dll
+0x00007ffba5b50000 - 0x00007ffba5bf0000 	C:\WINDOWS\SYSTEM32\apphelp.dll
+0x00007ffba6270000 - 0x00007ffba631a000 	C:\WINDOWS\system32\uxtheme.dll
+0x00007ffbaba30000 - 0x00007ffbabb8d000 	C:\WINDOWS\System32\MSCTF.dll
+0x00007ffbabb90000 - 0x00007ffbabd28000 	C:\WINDOWS\System32\ole32.dll
+
+JVMTI agents:
+C:\Users\Lokesh\.gradle\wrapper\dists\gradle-9.3.1-bin\23ovyewtku6u96viwx3xl3oks\gradle-9.3.1\lib\agents\gradle-instrumentation-agent-9.3.1.jar path:D:\Android_studio\Setup_AS\jbr\bin\instrument.dll, loaded, initialized, instrumentlib options:none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;D:\Android_studio\Setup_AS\jbr\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8521_none_3e08b75ce33403b3;D:\Android_studio\Setup_AS\jbr\bin\server;C:\Users\Lokesh\.gradle\native\660c5614fbf4a5f2a75b1949f50a0caf5cd603558e7d8a26e50b933a0cfb79d1\windows-amd64;C:\Users\Lokesh\.gradle\native\0.2.8\x86_64-windows-gnu
+
+VM Arguments:
+jvm_args: --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -XX:MaxMetaspaceSize=192m -XX:+UseSerialGC -XX:ReservedCodeCacheSize=64m -Xmx512m -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant -javaagent:C:\Users\Lokesh\.gradle\wrapper\dists\gradle-9.3.1-bin\23ovyewtku6u96viwx3xl3oks\gradle-9.3.1\lib\agents\gradle-instrumentation-agent-9.3.1.jar 
+java_command: org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.3.1
+java_class_path (initial): C:\Users\Lokesh\.gradle\wrapper\dists\gradle-9.3.1-bin\23ovyewtku6u96viwx3xl3oks\gradle-9.3.1\lib\gradle-daemon-main-9.3.1.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+   size_t CompressedClassSpaceSize                 = 167772160                                 {product} {ergonomic}
+   size_t InitialHeapSize                          = 264241152                                 {product} {ergonomic}
+   size_t MaxHeapSize                              = 536870912                                 {product} {command line}
+   size_t MaxMetaspaceSize                         = 201326592                                 {product} {command line}
+   size_t MaxNewSize                               = 178913280                                 {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 196608                                    {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+   size_t NewSize                                  = 88080384                                  {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 4096                                   {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 0                                      {pd product} {ergonomic}
+   size_t OldSize                                  = 176160768                                 {product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 0                                      {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 67108864                               {pd product} {command line}
+   size_t SoftMaxHeapSize                          = 536870912                              {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+     bool UseSerialGC                              = true                                      {product} {command line}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+JAVA_VERSION="21.0.9" 
+MODULES="java.base java.compiler java.datatransfer java.xml java.prefs java.desktop java.instrument java.logging java.management java.security.sasl java.naming java.rmi java.management.rmi java.net.http java.scripting java.security.jgss java.transaction.xa java.sql java.sql.rowset java.xml.crypto java.se java.smartcardio jdk.accessibility jdk.internal.jvmstat jdk.attach jdk.charsets jdk.internal.opt jdk.zipfs jdk.compiler jdk.crypto.ec jdk.crypto.cryptoki jdk.dynalink jdk.hotspot.agent jdk.httpserver jdk.internal.ed jdk.internal.le jdk.internal.vm.ci jdk.jartool jdk.javadoc jdk.jcmd jdk.jdeps jdk.jdwp.agent jdk.jdi jdk.jfr jdk.jlink jdk.jsobject jdk.localedata jdk.management jdk.management.agent jdk.management.jfr jdk.naming.dns jdk.naming.rmi jdk.net jdk.sctp jdk.security.auth jdk.security.jgss jdk.unsupported jdk.unsupported.desktop jdk.xml.dom" 
+IMPLEMENTOR="JetBrains s.r.o." 
+JAVA_RUNTIME_VERSION="21.0.9+-14649483-b1163.86" 
+LIBC="default" 
+OS_ARCH="x86_64" 
+OS_NAME="Windows" 
+SOURCE=".:git:554d0c326095" 
+
+Environment Variables:
+JAVA_HOME=D:\Android_studio\Setup_AS\jbr
+PATH=D:\Android_studio\Setup_AS\jbr\bin;C:\Users\Lokesh\.codex\tmp\arg0\codex-arg0US8Nh9;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;D:\New folder\;C:\ProgramData\chocolatey\bin;D:\vscode\bin;D:\real-time-chat-pwa\;C:\Program Files\Git\cmd;C:\Users\Lokesh\scoop\apps\flutter\current\bin;C:\Users\Lokesh\scoop\shims;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Users\Lokesh\AppData\Local\Programs\Python\Python311\Scripts\;C:\Users\Lokesh\AppData\Local\Programs\Python\Python311\;C:\Users\Lokesh\AppData\Local\Programs\Python\Python314\Scripts\;C:\Users\Lokesh\AppData\Local\Programs\Python\Python314\;C:\Users\Lokesh\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\Lokesh\AppData\Local\Programs\Python\Python313\;C:\Users\Lokesh\AppData\Local\Microsoft\WindowsApps;C:\Users\Lokesh\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Lokesh\AppData\Local\PowerToys\;C:\Users\Lokesh\.lmstudio\bin;C:\Users\Lokesh\AppData\Local\Programs\Ollama;C:\Users\Lokesh\AppData\Roaming\npm;C:\Users\Lokesh\AppData\AndroidCLI;C:\Users\Lokesh\AppData\Local\Programs\Antigravity IDE\bin;D:\chrome_dowloads\IBM Bob\bin;c:\Users\Lokesh\.vscode\extensions\openai.chatgpt-26.616.51431-win32-x64\bin\windows-x86_64
+USERNAME=Lokesh
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 186 Stepping 2, GenuineIntel
+TMP=C:\Users\Lokesh\AppData\Local\Temp
+TEMP=C:\Users\Lokesh\AppData\Local\Temp
+
+
+
+
+Periodic native trim disabled
+
+JNI global refs:
+JNI global refs: 58, weak refs: 0
+
+JNI global refs memory usage: 835, weak refs: 833
+
+Process memory usage:
+Resident Set Size: 640848K (3% of 16473976K total physical memory with 1875668K free physical memory)
+
+OOME stack traces (most recent first):
+Classloader memory used:
+Loader java.net.URLClassLoader                                                         : 50991K
+Loader org.gradle.internal.classloader.VisitableURLClassLoader                         : 42233K
+Loader org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader: 31554K
+Loader bootstrap                                                                       : 30481K
+Loader org.gradle.initialization.MixInLegacyTypesClassLoader                           : 11551K
+Loader org.gradle.internal.classloader.VisitableURLClassLoader                         : 362K
+Loader jdk.internal.jrtfs.JrtFileSystemProvider$JrtFsLoader                            : 314K
+Loader jdk.internal.reflect.DelegatingClassLoader                                      : 235K
+Loader jdk.internal.loader.ClassLoaders$AppClassLoader                                 : 231K
+Loader jdk.internal.loader.ClassLoaders$PlatformClassLoader                            : 214K
+
+Classes loaded by more than one classloader:
+Class Program                                                                         : loaded 5 times (x 72B)
+Class Build_gradle                                                                    : loaded 3 times (x 126B)
+Class kotlin.text.StringsKt__StringsKt                                                : loaded 2 times (x 71B)
+Class kotlin.NotImplementedError                                                      : loaded 2 times (x 82B)
+Class com.google.common.base.PairwiseEquivalence                                      : loaded 2 times (x 83B)
+Class com.google.common.base.Equivalence$Identity                                     : loaded 2 times (x 82B)
+Class com.google.common.collect.RegularImmutableMap$KeySet                            : loaded 2 times (x 152B)
+Class org.gradle.internal.classloader.FilteringClassLoader                            : loaded 2 times (x 105B)
+Class jdk.internal.jimage.BasicImageReader                                            : loaded 2 times (x 95B)
+Class kotlin.io.FilesKt__FileTreeWalkKt                                               : loaded 2 times (x 71B)
+Class kotlin.jvm.internal.CollectionToArray                                           : loaded 2 times (x 71B)
+Class kotlin.sequences.FilteringSequence$iterator$1                                   : loaded 2 times (x 79B)
+Class kotlin.sequences.SequencesKt__SequenceBuilderKt                                 : loaded 2 times (x 71B)
+Class kotlin.collections.CollectionsKt__ReversedViewsKt                               : loaded 2 times (x 71B)
+Class com.google.common.base.CharMatcher$IsEither                                     : loaded 2 times (x 111B)
+Class org.gradle.internal.classloader.ClassLoaderHierarchy                            : loaded 2 times (x 70B)
+Class kotlin.jvm.internal.MutablePropertyReference1                                   : loaded 2 times (x 137B)
+Class kotlin.jvm.internal.PropertyReference1Impl                                      : loaded 2 times (x 127B)
+Class kotlin.SafePublicationLazyImpl$Companion                                        : loaded 2 times (x 71B)
+Class com.google.common.collect.ImmutableEnumSet                                      : loaded 2 times (x 146B)
+Class com.google.common.util.concurrent.ExecutionError                                : loaded 2 times (x 82B)
+Class com.google.common.collect.ImmutableList$1                                       : loaded 2 times (x 97B)
+Class org.gradle.api.internal.classpath.ManifestUtil                                  : loaded 2 times (x 71B)
+Class kotlin.collections.builders.MapBuilder                                          : loaded 2 times (x 112B)
+Class kotlin.ranges.IntProgression$Companion                                          : loaded 2 times (x 71B)
+Class com.google.common.collect.RegularImmutableMap                                   : loaded 2 times (x 121B)
+Class com.google.common.collect.ImmutableMap$MapViewOfValuesAsSingletonSets           : loaded 2 times (x 126B)
+Class jdk.internal.jimage.decompressor.StringSharingDecompressorFactory               : loaded 2 times (x 74B)
+Class kotlin.sequences.TransformingSequence                                           : loaded 2 times (x 75B)
+Class [Lorg.objectweb.asm.Symbol;                                                     : loaded 2 times (x 69B)
+Class org.objectweb.asm.ClassVisitor                                                  : loaded 2 times (x 88B)
+Class com.google.common.collect.UnmodifiableListIterator                              : loaded 2 times (x 95B)
+Class [Lkotlin.reflect.KClass;                                                        : loaded 2 times (x 69B)
+Class com.google.common.base.Platform$JdkPatternCompiler                              : loaded 2 times (x 75B)
+Class org.objectweb.asm.MethodTooLargeException                                       : loaded 2 times (x 83B)
+Class [Lcom.google.common.cache.CacheBuilder$OneWeigher;                              : loaded 2 times (x 69B)
+Class com.google.common.base.Suppliers                                                : loaded 2 times (x 71B)
+Class org.gradle.internal.classloader.DefaultClassLoaderFactory                       : loaded 2 times (x 82B)
+Class kotlin.KotlinVersion$Companion                                                  : loaded 2 times (x 71B)
+Class kotlin.sequences.SequencesKt___SequencesKt                                      : loaded 2 times (x 71B)
+Class kotlin.collections.AbstractList$Companion                                       : loaded 2 times (x 71B)
+Class org.gradle.internal.classloader.ClassLoaderVisitor                              : loaded 2 times (x 76B)
+Class kotlin.sequences.SequencesKt___SequencesKt$flatMap$2                            : loaded 2 times (x 125B)
+Class kotlin.io.FileTreeWalk$FileTreeWalkIterator                                     : loaded 2 times (x 83B)
+Class [Lcom.google.common.collect.ImmutableMapEntry;                                  : loaded 2 times (x 69B)
+Class org.gradle.api.internal.classpath.EffectiveClassPath                            : loaded 2 times (x 90B)
+Class kotlin.text.StringsKt__AppendableKt                                             : loaded 2 times (x 71B)
+Class com.google.common.collect.ListMultimap                                          : loaded 2 times (x 70B)
+Class com.google.common.collect.ImmutableEnumMap                                      : loaded 2 times (x 126B)
+Class kotlin.jvm.internal.ArrayIteratorKt                                             : loaded 2 times (x 71B)
+Class kotlin.reflect.KProperty$Accessor                                               : loaded 2 times (x 70B)
+Class [Lkotlin.reflect.KCallable;                                                     : loaded 2 times (x 69B)
+Class kotlin.jvm.internal.AdaptedFunctionReference                                    : loaded 2 times (x 77B)
+Class com.google.common.collect.Sets$1                                                : loaded 2 times (x 139B)
+Class org.objectweb.asm.AnnotationVisitor                                             : loaded 2 times (x 78B)
+Class org.gradle.api.internal.DefaultClassPathProvider                                : loaded 2 times (x 76B)
+Class kotlin.sequences.SequenceScope                                                  : loaded 2 times (x 73B)
+Class kotlin.text.StringsKt__StringNumberConversionsJVMKt                             : loaded 2 times (x 71B)
+Class kotlin.sequences.Sequence                                                       : loaded 2 times (x 70B)
+Class com.google.common.collect.Sets$2                                                : loaded 2 times (x 139B)
+Class [Lorg.gradle.api.internal.ClassPathProvider;                                    : loaded 2 times (x 69B)
+Class org.gradle.api.internal.ClassPathProvider                                       : loaded 2 times (x 70B)
+Class kotlin.jvm.functions.Function20                                                 : loaded 2 times (x 70B)
+Class kotlin.collections.CollectionsKt___CollectionsKt$asSequence$$inlined$Sequence$1 : loaded 2 times (x 75B)
+Class [Lorg.objectweb.asm.AnnotationVisitor;                                          : loaded 2 times (x 69B)
+Class com.google.common.collect.Sets$3                                                : loaded 2 times (x 139B)
+Class com.google.common.cache.LocalCache$LocalLoadingCache                            : loaded 2 times (x 134B)
+Class org.gradle.internal.service.UnknownServiceException                             : loaded 2 times (x 83B)
+Class kotlin.jvm.functions.Function21                                                 : loaded 2 times (x 70B)
+Class com.google.common.collect.Sets$4                                                : loaded 2 times (x 139B)
+Class org.objectweb.asm.ModuleVisitor                                                 : loaded 2 times (x 81B)
+Class com.google.common.cache.LocalCache$Strength$1                                   : loaded 2 times (x 81B)
+Class kotlin.collections.builders.MapBuilderEntries                                   : loaded 2 times (x 145B)
+Class kotlin.annotation.AnnotationRetention                                           : loaded 2 times (x 79B)
+Class kotlin.jvm.functions.Function22                                                 : loaded 2 times (x 70B)
+Class kotlin.collections.MapWithDefault                                               : loaded 2 times (x 70B)
+Class com.google.common.util.concurrent.SettableFuture                                : loaded 2 times (x 114B)
+Class com.google.common.cache.LocalCache$Strength$2                                   : loaded 2 times (x 81B)
+Class kotlin.reflect.KTypeParameter                                                   : loaded 2 times (x 70B)
+Class kotlin.text.StringsKt__RegexExtensionsJVMKt                                     : loaded 2 times (x 71B)
+Class kotlin.collections.ArraysKt___ArraysJvmKt                                       : loaded 2 times (x 71B)
+Class kotlin.collections.CollectionsKt__CollectionsKt                                 : loaded 2 times (x 71B)
+Class com.google.common.cache.LocalCache$Strength$3                                   : loaded 2 times (x 81B)
+Class com.google.common.collect.MapDifference                                         : loaded 2 times (x 70B)
+Class kotlin.text.Regex$Companion                                                     : loaded 2 times (x 71B)
+Class kotlin._Assertions                                                              : loaded 2 times (x 71B)
+Class org.objectweb.asm.FieldWriter                                                   : loaded 2 times (x 78B)
+Class com.google.common.cache.CacheBuilder$NullListener                               : loaded 2 times (x 82B)
+Class org.gradle.internal.classpath.TransformedClassPath                              : loaded 2 times (x 96B)
+Class org.gradle.internal.classloader.InstrumentingClassLoader                        : loaded 2 times (x 70B)
+Class [Lkotlin.annotation.AnnotationTarget;                                           : loaded 2 times (x 69B)
+Class kotlin.jvm.internal.FunctionReference                                           : loaded 2 times (x 122B)
+Class [Lkotlin.coroutines.intrinsics.CoroutineSingletons;                             : loaded 2 times (x 69B)
+Class kotlin.jvm.internal.FunctionBase                                                : loaded 2 times (x 70B)
+Class kotlin.enums.EnumEntriesList                                                    : loaded 2 times (x 223B)
+Class com.google.common.cache.CacheLoader$FunctionToCacheLoader                       : loaded 2 times (x 75B)
+Class com.google.common.collect.Iterators$ArrayItr                                    : loaded 2 times (x 97B)
+Class com.google.common.collect.ImmutableCollection$Builder                           : loaded 2 times (x 76B)
+Class kotlin.collections.builders.AbstractMapBuilderEntrySet                          : loaded 2 times (x 144B)
+Class kotlin.comparisons.ComparisonsKt___ComparisonsJvmKt                             : loaded 2 times (x 71B)
+Class kotlin.collections.CollectionsKt__IteratorsJVMKt                                : loaded 2 times (x 71B)
+Class com.google.common.base.Joiner                                                   : loaded 2 times (x 79B)
+Class com.google.common.base.MoreObjects                                              : loaded 2 times (x 71B)
+Class kotlin.reflect.KProperty0                                                       : loaded 2 times (x 70B)
+Class kotlin.io.TextStreamsKt                                                         : loaded 2 times (x 71B)
+Class com.google.common.collect.Platform                                              : loaded 2 times (x 71B)
+Class [Lorg.objectweb.asm.Type;                                                       : loaded 2 times (x 69B)
+Class com.google.common.collect.UnmodifiableIterator                                  : loaded 2 times (x 80B)
+Class org.gradle.internal.service.ServiceLocator                                      : loaded 2 times (x 70B)
+Class jdk.internal.jrtfs.JrtFileSystemProvider                                        : loaded 2 times (x 101B)
+Class kotlin.reflect.KClass                                                           : loaded 2 times (x 70B)
+Class kotlin.reflect.KProperty1                                                       : loaded 2 times (x 70B)
+Class kotlin.sequences.TransformingSequence$iterator$1                                : loaded 2 times (x 79B)
+Class kotlin.Pair                                                                     : loaded 2 times (x 72B)
+Class com.google.common.base.Ascii                                                    : loaded 2 times (x 71B)
+Class com.google.common.collect.SingletonImmutableBiMap                               : loaded 2 times (x 143B)
+Class com.google.common.cache.LocalCache$1                                            : loaded 2 times (x 89B)
+Class com.google.common.collect.Iterators$SingletonIterator                           : loaded 2 times (x 81B)
+Class com.google.common.collect.AbstractMapEntry                                      : loaded 2 times (x 81B)
+Class kotlin.reflect.KProperty2                                                       : loaded 2 times (x 70B)
+Class kotlin.collections.CollectionsKt__MutableCollectionsKt                          : loaded 2 times (x 71B)
+Class kotlin.io.CloseableKt                                                           : loaded 2 times (x 71B)
+Class com.google.common.collect.Sets$ImprovedAbstractSet                              : loaded 2 times (x 135B)
+Class com.google.common.collect.ImmutableList$Builder                                 : loaded 2 times (x 77B)
+Class com.google.common.collect.AbstractMultimap                                      : loaded 2 times (x 123B)
+Class com.google.common.cache.LocalCache$2                                            : loaded 2 times (x 142B)
+Class kotlin.io.TerminateException                                                    : loaded 2 times (x 82B)
+Class kotlin.io.FilesKt__FilePathComponentsKt                                         : loaded 2 times (x 71B)
+Class kotlin.reflect.KCallable                                                        : loaded 2 times (x 70B)
+Class com.google.common.collect.RegularImmutableAsList                                : loaded 2 times (x 217B)
+Class kotlin.collections.AbstractIterator                                             : loaded 2 times (x 83B)
+Class kotlin.text.CharsKt                                                             : loaded 2 times (x 71B)
+Class com.google.common.util.concurrent.AbstractFuture$Trusted                        : loaded 2 times (x 70B)
+Class com.google.common.collect.Iterators                                             : loaded 2 times (x 71B)
+Class jdk.internal.jimage.ImageLocation                                               : loaded 2 times (x 90B)
+Class kotlin.text.DelimitedRangesSequence$iterator$1                                  : loaded 2 times (x 79B)
+Class com.google.common.collect.Lists$StringAsImmutableList                           : loaded 2 times (x 207B)
+Class com.google.common.util.concurrent.UncheckedExecutionException                   : loaded 2 times (x 82B)
+Class org.gradle.kotlin.dsl.VersionCatalogAccessorsKt                                 : loaded 2 times (x 71B)
+Class kotlin.collections.builders.MapBuilder$EntriesItr                               : loaded 2 times (x 81B)
+Class kotlin.io.FileTreeWalk$FileTreeWalkIterator$WhenMappings                        : loaded 2 times (x 71B)
+Class jdk.internal.jimage.ImageBufferCache$1                                          : loaded 2 times (x 83B)
+Class kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$1           : loaded 2 times (x 75B)
+Class kotlin.time.DurationUnitKt__DurationUnitJvmKt                                   : loaded 2 times (x 71B)
+Class kotlin.collections.MapsKt__MapsJVMKt                                            : loaded 2 times (x 71B)
+Class kotlin.collections.EmptyList                                                    : loaded 2 times (x 174B)
+Class com.google.common.collect.AbstractMapBasedMultimap$KeySet$1                     : loaded 2 times (x 82B)
+Class org.objectweb.asm.ClassWriter                                                   : loaded 2 times (x 106B)
+Class com.google.common.base.CharMatcher$And                                          : loaded 2 times (x 112B)
+Class com.google.common.cache.CacheLoader$UnsupportedLoadingOperationException        : loaded 2 times (x 82B)
+Class org.gradle.internal.classloader.ClasspathUtil$1                                 : loaded 2 times (x 76B)
+Class jdk.internal.jimage.ImageBufferCache$2                                          : loaded 2 times (x 91B)
+Class kotlin.collections.builders.ListBuilderKt                                       : loaded 2 times (x 71B)
+Class com.google.common.base.Objects                                                  : loaded 2 times (x 71B)
+Class org.objectweb.asm.FieldVisitor                                                  : loaded 2 times (x 77B)
+Class com.google.common.collect.IndexedImmutableSet                                   : loaded 2 times (x 152B)
+Class com.google.common.collect.ImmutableMap$1                                        : loaded 2 times (x 81B)
+Class com.google.common.collect.BiMap                                                 : loaded 2 times (x 70B)
+Class org.gradle.api.internal.classpath.DefaultModuleRegistry$DefaultModule           : loaded 2 times (x 86B)
+Class kotlin.ResultKt                                                                 : loaded 2 times (x 71B)
+Class com.google.common.primitives.Ints                                               : loaded 2 times (x 71B)
+Class com.google.common.collect.AbstractIterator                                      : loaded 2 times (x 82B)
+Class kotlin.collections.IndexingIterable                                             : loaded 2 times (x 79B)
+Class kotlin.Result$Failure                                                           : loaded 2 times (x 72B)
+Class kotlin.collections.ArraysKt__ArraysKt                                           : loaded 2 times (x 71B)
+Class com.google.common.collect.ObjectArrays                                          : loaded 2 times (x 71B)
+Class com.google.common.math.MathPreconditions                                        : loaded 2 times (x 71B)
+Class com.google.common.collect.Multiset                                              : loaded 2 times (x 70B)
+Class com.google.common.collect.ArrayListMultimapGwtSerializationDependencies         : loaded 2 times (x 172B)
+Class com.google.common.collect.AbstractIndexedListIterator                           : loaded 2 times (x 96B)
+Class kotlin.collections.SetsKt__SetsJVMKt                                            : loaded 2 times (x 71B)
+Class kotlin.Function                                                                 : loaded 2 times (x 70B)
+Class com.google.common.collect.ImmutableMapEntrySet                                  : loaded 2 times (x 152B)
+Class org.gradle.api.internal.classpath.Module                                        : loaded 2 times (x 70B)
+Class kotlin.KotlinVersion                                                            : loaded 2 times (x 74B)
+Class kotlin.reflect.KMutableProperty                                                 : loaded 2 times (x 70B)
+Class kotlin.io.FileAlreadyExistsException                                            : loaded 2 times (x 82B)
+Class kotlin.internal.ProgressionUtilKt                                               : loaded 2 times (x 71B)
+Class com.google.common.cache.Weigher                                                 : loaded 2 times (x 70B)
+Class org.gradle.api.internal.classpath.UnknownModuleException                        : loaded 2 times (x 82B)
+Class jdk.internal.jimage.ImageHeader                                                 : loaded 2 times (x 71B)
+Class kotlin.jvm.internal.PropertyReference                                           : loaded 2 times (x 115B)
+Class com.google.common.base.Stopwatch                                                : loaded 2 times (x 72B)
+Class com.google.common.cache.LocalCache$Strength                                     : loaded 2 times (x 81B)
+Class com.google.common.cache.Cache                                                   : loaded 2 times (x 70B)
+Class kotlin.collections.IndexingIterator                                             : loaded 2 times (x 79B)
+Class com.google.common.util.concurrent.AbstractFuture$Cancellation                   : loaded 2 times (x 72B)
+Class com.google.common.collect.ImmutableMap$Builder                                  : loaded 2 times (x 82B)
+Class [Lkotlin.reflect.KAnnotatedElement;                                             : loaded 2 times (x 69B)
+Class com.google.common.cache.RemovalListener                                         : loaded 2 times (x 70B)
+Class org.gradle.api.internal.DefaultClassPathRegistry                                : loaded 2 times (x 76B)
+Class kotlin.annotation.AnnotationTarget                                              : loaded 2 times (x 79B)
+Class kotlin.jvm.JvmClassMappingKt                                                    : loaded 2 times (x 71B)
+Class kotlin.jvm.internal.Reflection                                                  : loaded 2 times (x 71B)
+Class kotlin.reflect.KProperty                                                        : loaded 2 times (x 70B)
+Class kotlin.ranges.ClosedRange                                                       : loaded 2 times (x 70B)
+Class com.google.common.primitives.IntsMethodsForWeb                                  : loaded 2 times (x 71B)
+Class com.google.common.collect.Multimap                                              : loaded 2 times (x 70B)
+Class org.gradle.api.internal.ClassPathRegistry                                       : loaded 2 times (x 70B)
+Class org.gradle.internal.classpath.DefaultClassPath$ImmutableUniqueList              : loaded 2 times (x 199B)
+Class jdk.internal.jimage.decompressor.ResourceDecompressor                           : loaded 2 times (x 70B)
+Class kotlin.jvm.internal.TypeIntrinsics                                              : loaded 2 times (x 71B)
+Class kotlin.text.StringsKt__StringsJVMKt                                             : loaded 2 times (x 71B)
+Class com.google.common.base.ExtraObjectsMethodsForWeb                                : loaded 2 times (x 71B)
+Class kotlin.time.DurationUnit                                                        : loaded 2 times (x 79B)
+Class kotlin.text.StringsKt__IndentKt                                                 : loaded 2 times (x 71B)
+Class kotlin.collections.SetsKt                                                       : loaded 2 times (x 71B)
+Class kotlin.Result                                                                   : loaded 2 times (x 72B)
+Class com.google.common.cache.CacheBuilder                                            : loaded 2 times (x 72B)
+Class com.google.common.collect.SingletonImmutableList                                : loaded 2 times (x 207B)
+Class Settings_gradle$1                                                               : loaded 2 times (x 74B)
+Class org.gradle.internal.classpath.ClassPath                                         : loaded 2 times (x 70B)
+Class kotlin.collections.ArrayDeque                                                   : loaded 2 times (x 207B)
+Class kotlin.reflect.KFunction                                                        : loaded 2 times (x 70B)
+Class com.google.common.base.JdkPattern                                               : loaded 2 times (x 75B)
+Class com.google.common.collect.ImmutableList$ReverseImmutableList                    : loaded 2 times (x 209B)
+Class kotlin.time.DurationUnitKt__DurationUnitKt                                      : loaded 2 times (x 71B)
+Class [Lkotlin.reflect.KDeclarationContainer;                                         : loaded 2 times (x 69B)
+Class kotlin.jvm.internal.Lambda                                                      : loaded 2 times (x 75B)
+Class kotlin.collections.MapsKt__MapsKt                                               : loaded 2 times (x 71B)
+Class org.objectweb.asm.SymbolTable$Entry                                             : loaded 2 times (x 74B)
+Class jdk.internal.jimage.ImageStringsReader                                          : loaded 2 times (x 80B)
+Class org.objectweb.asm.Edge                                                          : loaded 2 times (x 72B)
+Class com.google.common.base.Suppliers$SupplierOfInstance                             : loaded 2 times (x 79B)
+Class com.google.common.collect.Iterators$1                                           : loaded 2 times (x 81B)
+Class kotlin.properties.Delegates                                                     : loaded 2 times (x 71B)
+Class kotlin.Metadata                                                                 : loaded 2 times (x 70B)
+Class kotlin.collections.AbstractMutableSet                                           : loaded 2 times (x 142B)
+Class com.google.devtools.ksp.processing.KSPJvmConfig                                 : loaded 2 times (x 72B)
+Class kotlin.UninitializedPropertyAccessException                                     : loaded 2 times (x 82B)
+Class com.google.common.cache.LocalCache$ComputingValueReference                      : loaded 2 times (x 96B)
+Class com.google.common.collect.SingletonImmutableSet                                 : loaded 2 times (x 146B)
+Class com.google.common.collect.ImmutableMap$IteratorBasedImmutableMap                : loaded 2 times (x 126B)
+Class jdk.internal.jimage.ImageReader                                                 : loaded 2 times (x 75B)
+Class kotlin.reflect.KProperty$Getter                                                 : loaded 2 times (x 70B)
+Class com.google.common.cache.LocalCache$Segment                                      : loaded 2 times (x 154B)
+Class jdk.internal.jimage.ImageReader$SharedImageReader                               : loaded 2 times (x 95B)
+Class kotlin.time.DurationJvmKt                                                       : loaded 2 times (x 71B)
+Class kotlin.SafePublicationLazyImpl                                                  : loaded 2 times (x 76B)
+Class com.google.common.collect.AbstractListMultimap                                  : loaded 2 times (x 172B)
+Class [Lorg.objectweb.asm.SymbolTable$Entry;                                          : loaded 2 times (x 69B)
+Class com.google.common.cache.CacheLoader                                             : loaded 2 times (x 74B)
+Class com.google.common.collect.Iterators$4                                           : loaded 2 times (x 82B)
+Class com.google.common.collect.ImmutableBiMap                                        : loaded 2 times (x 143B)
+Class org.gradle.api.internal.classpath.ModuleRegistry                                : loaded 2 times (x 70B)
+Class org.gradle.internal.installation.GradleInstallation$1                           : loaded 2 times (x 75B)
+Class jdk.internal.jimage.decompressor.ResourceDecompressorFactory                    : loaded 2 times (x 74B)
+Class com.google.devtools.ksp.processing.KSPLogger                                    : loaded 2 times (x 70B)
+Class com.google.common.collect.ImmutableSet$JdkBackedSetBuilderImpl                  : loaded 2 times (x 76B)
+Class com.google.common.util.concurrent.internal.InternalFutureFailureAccess          : loaded 2 times (x 72B)
+Class com.google.common.collect.Iterators$5                                           : loaded 2 times (x 82B)
+Class kotlin.time.Duration$Companion                                                  : loaded 2 times (x 71B)
+Class kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsKt                         : loaded 2 times (x 71B)
+Class com.google.common.base.CharMatcher$ForPredicate                                 : loaded 2 times (x 112B)
+Class com.google.common.cache.LocalCache$LocalManualCache$1                           : loaded 2 times (x 75B)
+Class jdk.internal.jimage.ImageReader$Node                                            : loaded 2 times (x 84B)
+Class kotlin.io.FilesKt__UtilsKt                                                      : loaded 2 times (x 71B)
+Class kotlin.collections.CollectionsKt__CollectionsJVMKt                              : loaded 2 times (x 71B)
+Class com.google.common.base.CharMatcher$AnyOf                                        : loaded 2 times (x 112B)
+Class com.google.common.collect.ImmutableCollection                                   : loaded 2 times (x 125B)
+Class org.gradle.api.internal.classpath.DefaultModuleRegistry                         : loaded 2 times (x 86B)
+Class jdk.internal.jimage.BasicImageReader$1                                          : loaded 2 times (x 77B)
+Class kotlin.collections.IndexedValue                                                 : loaded 2 times (x 72B)
+Class kotlin.KotlinVersionCurrentValue                                                : loaded 2 times (x 71B)
+Class kotlin.collections.builders.MapBuilder$Itr                                      : loaded 2 times (x 72B)
+Class kotlin.sequences.SequencesKt                                                    : loaded 2 times (x 71B)
+Class kotlin.collections.CollectionsKt__IteratorsKt                                   : loaded 2 times (x 71B)
+Class com.google.common.collect.Lists                                                 : loaded 2 times (x 71B)
+Class com.google.common.util.concurrent.ListenableFuture                              : loaded 2 times (x 70B)
+Class com.google.common.cache.ReferenceEntry                                          : loaded 2 times (x 70B)
+Class com.google.common.base.Converter                                                : loaded 2 times (x 90B)
+Class com.google.common.collect.ImmutableSet$CachingAsList                            : loaded 2 times (x 148B)
+Class kotlin.jvm.internal.markers.KMutableSet                                         : loaded 2 times (x 70B)
+Class kotlin.text.StringsKt                                                           : loaded 2 times (x 71B)
+Class com.google.common.collect.AbstractMapBasedMultimap                              : loaded 2 times (x 139B)
+Class com.google.common.util.concurrent.AbstractFuture                                : loaded 2 times (x 106B)
+Class com.google.common.base.FunctionalEquivalence                                    : loaded 2 times (x 83B)
+Class com.google.common.collect.Iterators$9                                           : loaded 2 times (x 81B)
+Class com.google.common.collect.ImmutableAsList                                       : loaded 2 times (x 209B)
+Class kotlin.coroutines.jvm.internal.RestrictedContinuationImpl                       : loaded 2 times (x 87B)
+Class kotlin.LazyKt__LazyJVMKt                                                        : loaded 2 times (x 71B)
+Class org.objectweb.asm.RecordComponentVisitor                                        : loaded 2 times (x 77B)
+Class com.google.common.cache.CacheLoader$SupplierToCacheLoader                       : loaded 2 times (x 75B)
+Class jdk.internal.jimage.decompressor.Decompressor                                   : loaded 2 times (x 72B)
+Class [Lkotlin.Pair;                                                                  : loaded 2 times (x 69B)
+Class kotlin.jvm.internal.markers.KMutableList                                        : loaded 2 times (x 70B)
+Class kotlin.io.FilesKt__FileReadWriteKt                                              : loaded 2 times (x 71B)
+Class kotlin.text.StringsKt__StringNumberConversionsKt                                : loaded 2 times (x 71B)
+Class org.gradle.internal.service.ServiceLookupException                              : loaded 2 times (x 82B)
+Class kotlin.jvm.internal.MutablePropertyReference1Impl                               : loaded 2 times (x 137B)
+Class [Lcom.google.common.cache.LocalCache$EntryFactory;                              : loaded 2 times (x 69B)
+Class org.gradle.internal.classloader.ClassLoaderFactory                              : loaded 2 times (x 70B)
+Class com.google.common.base.CommonPattern                                            : loaded 2 times (x 74B)
+Class com.google.common.base.CharMatcher$IsNot                                        : loaded 2 times (x 111B)
+Class com.google.common.cache.LocalCache$LocalManualCache                             : loaded 2 times (x 99B)
+Class org.gradle.internal.service.CachingServiceLocator                               : loaded 2 times (x 82B)
+Class kotlin.jvm.internal.CallableReference                                           : loaded 2 times (x 106B)
+Class kotlin.collections.AbstractList$IteratorImpl                                    : loaded 2 times (x 82B)
+Class com.google.common.collect.AbstractMapBasedMultimap$KeySet                       : loaded 2 times (x 137B)
+Class com.google.common.math.IntMath                                                  : loaded 2 times (x 71B)
+Class kotlin.properties.ReadOnlyProperty                                              : loaded 2 times (x 70B)
+Class kotlin.jvm.internal.markers.KMutableMap                                         : loaded 2 times (x 70B)
+Class kotlin.ranges.IntRange                                                          : loaded 2 times (x 93B)
+Class com.google.common.collect.ImmutableMapEntry                                     : loaded 2 times (x 85B)
+Class kotlin.enums.EnumEntries                                                        : loaded 2 times (x 70B)
+Class com.google.common.base.Equivalence                                              : loaded 2 times (x 82B)
+Class com.google.common.base.Function                                                 : loaded 2 times (x 70B)
+Class com.google.common.collect.ImmutableMapEntry$NonTerminalImmutableMapEntry        : loaded 2 times (x 85B)
+Class com.google.common.collect.IndexedImmutableSet$1                                 : loaded 2 times (x 213B)
+Class com.google.common.cache.CacheBuilder$OneWeigher                                 : loaded 2 times (x 82B)
+Class com.google.common.collect.RegularImmutableList                                  : loaded 2 times (x 213B)
+Class jdk.internal.jimage.ImageBufferCache                                            : loaded 2 times (x 71B)
+Class jdk.internal.jrtfs.JrtPath                                                      : loaded 2 times (x 118B)
+Class org.gradle.internal.classloader.ClasspathUtil                                   : loaded 2 times (x 71B)
+Class kotlin.io.FileSystemException                                                   : loaded 2 times (x 82B)
+Class com.google.common.util.concurrent.Uninterruptibles                              : loaded 2 times (x 71B)
+Class kotlin.jvm.internal.DefaultConstructorMarker                                    : loaded 2 times (x 71B)
+Class kotlin.jvm.internal.PropertyReference1                                          : loaded 2 times (x 127B)
+Class com.google.common.util.concurrent.LazyLogger                                    : loaded 2 times (x 72B)
+Class com.google.common.collect.Maps                                                  : loaded 2 times (x 71B)
+Class org.gradle.api.specs.Spec                                                       : loaded 2 times (x 70B)
+Class kotlin.jvm.internal.MutablePropertyReference                                    : loaded 2 times (x 119B)
+Class kotlin.UnsafeLazyImpl                                                           : loaded 2 times (x 76B)
+Class kotlin.LazyKt__LazyJVMKt$WhenMappings                                           : loaded 2 times (x 71B)
+Class [Lcom.google.common.collect.ImmutableEntry;                                     : loaded 2 times (x 69B)
+Class kotlin.jvm.internal.ArrayIterator                                               : loaded 2 times (x 79B)
+Class kotlin.LazyThreadSafetyMode                                                     : loaded 2 times (x 79B)
+Class com.google.common.cache.LocalCache$LoadingValueReference                        : loaded 2 times (x 96B)
+Class jdk.internal.jimage.decompressor.ResourceDecompressorRepository                 : loaded 2 times (x 71B)
+Class kotlin.jvm.internal.SpreadBuilder                                               : loaded 2 times (x 76B)
+Class kotlin.collections.EmptyIterator                                                : loaded 2 times (x 89B)
+Class kotlin.text.StringsKt__RegexExtensionsKt                                        : loaded 2 times (x 71B)
+Class kotlin.SynchronizedLazyImpl                                                     : loaded 2 times (x 76B)
+Class com.google.common.base.Platform                                                 : loaded 2 times (x 71B)
+Class jdk.internal.jimage.ImageReader$Directory                                       : loaded 2 times (x 84B)
+Class kotlin.coroutines.jvm.internal.RestrictedSuspendLambda                          : loaded 2 times (x 91B)
+Class kotlin.sequences.SequencesKt__SequencesJVMKt                                    : loaded 2 times (x 71B)
+Class kotlin.collections.AbstractList                                                 : loaded 2 times (x 197B)
+Class kotlin.collections.AbstractCollection                                           : loaded 2 times (x 117B)
+Class com.google.devtools.ksp.processing.KspGradleLogger$Companion                    : loaded 2 times (x 71B)
+Class [Lorg.objectweb.asm.AnnotationWriter;                                           : loaded 2 times (x 69B)
+Class com.google.common.collect.Maps$8                                                : loaded 2 times (x 82B)
+Class kotlin.text.Regex                                                               : loaded 2 times (x 72B)
+Class kotlin.sequences.SequencesKt__SequenceBuilderKt$sequence$$inlined$Sequence$1    : loaded 2 times (x 75B)
+Class kotlin.text.StringsKt__StringBuilderJVMKt                                       : loaded 2 times (x 71B)
+Class kotlin.collections.ArrayAsCollection                                            : loaded 2 times (x 105B)
+Class kotlin.LazyKt__LazyKt                                                           : loaded 2 times (x 71B)
+Class com.google.common.collect.Sets$SetView                                          : loaded 2 times (x 138B)
+Class com.google.common.cache.LocalCache$StrongValueReference                         : loaded 2 times (x 90B)
+Class kotlin.jvm.internal.ReflectionFactory                                           : loaded 2 times (x 91B)
+Class kotlin.jvm.internal.Ref$ObjectRef                                               : loaded 2 times (x 72B)
+Class kotlin.UNINITIALIZED_VALUE                                                      : loaded 2 times (x 71B)
+Class org.objectweb.asm.Type                                                          : loaded 2 times (x 72B)
+Class org.gradle.internal.classloader.VisitableURLClassLoader$InstrumentingVisitableURLClassLoader: loaded 2 times (x 123B)
+Class kotlin.comparisons.ComparisonsKt__ComparisonsKt                                 : loaded 2 times (x 71B)
+Class kotlin.jvm.internal.ClassBasedDeclarationContainer                              : loaded 2 times (x 70B)
+Class kotlin.coroutines.Continuation                                                  : loaded 2 times (x 70B)
+Class kotlin.ranges.RangesKt__RangesKt                                                : loaded 2 times (x 71B)
+Class kotlin.sequences.SequencesKt__SequencesKt                                       : loaded 2 times (x 71B)
+Class kotlin.collections.SetsKt___SetsKt                                              : loaded 2 times (x 71B)
+Class com.google.common.math.IntMath$1                                                : loaded 2 times (x 71B)
+Class org.objectweb.asm.ByteVector                                                    : loaded 2 times (x 79B)
+Class [Lcom.google.common.cache.CacheBuilder$NullListener;                            : loaded 2 times (x 69B)
+Class org.gradle.internal.classloader.VisitableURLClassLoader$Spec                    : loaded 2 times (x 74B)
+Class org.gradle.internal.classpath.DefaultClassPath                                  : loaded 2 times (x 90B)
+Class jdk.internal.jimage.decompressor.ZipDecompressorFactory                         : loaded 2 times (x 74B)
+Class kotlin.comparisons.ComparisonsKt                                                : loaded 2 times (x 71B)
+Class kotlin.comparisons.ComparisonsKt___ComparisonsKt                                : loaded 2 times (x 71B)
+Class kotlin.Result$Companion                                                         : loaded 2 times (x 71B)
+Class kotlin.coroutines.jvm.internal.BaseContinuationImpl                             : loaded 2 times (x 87B)
+Class kotlin.text.CharsKt__CharJVMKt                                                  : loaded 2 times (x 71B)
+Class kotlin.sequences.FilteringSequence                                              : loaded 2 times (x 75B)
+Class com.google.devtools.ksp.processing.KspGradleLogger                              : loaded 2 times (x 79B)
+Class org.objectweb.asm.Symbol                                                        : loaded 2 times (x 73B)
+Class kotlin.reflect.KType                                                            : loaded 2 times (x 70B)
+Class com.google.common.base.CharMatcher$BitSetMatcher                                : loaded 2 times (x 112B)
+Class com.google.common.collect.RegularImmutableMap$Values                            : loaded 2 times (x 207B)
+Class com.google.common.collect.ImmutableSet                                          : loaded 2 times (x 145B)
+Class org.gradle.internal.classloader.ClassLoaderSpec                                 : loaded 2 times (x 71B)
+Class kotlin.jvm.internal.FunctionReferenceImpl                                       : loaded 2 times (x 122B)
+Class kotlin.text.DelimitedRangesSequence                                             : loaded 2 times (x 75B)
+Class kotlin.collections.CollectionsKt___CollectionsJvmKt                             : loaded 2 times (x 71B)
+Class org.objectweb.asm.AnnotationWriter                                              : loaded 2 times (x 79B)
+Class com.google.common.cache.CacheStats                                              : loaded 2 times (x 71B)
+Class kotlin.time.DurationKt                                                          : loaded 2 times (x 71B)
+Class kotlin.jdk7.AutoCloseableKt                                                     : loaded 2 times (x 71B)
+Class kotlin.TuplesKt                                                                 : loaded 2 times (x 71B)
+Class kotlin.jvm.internal.markers.KMutableIterable                                    : loaded 2 times (x 70B)
+Class kotlin.sequences.SequencesKt___SequencesJvmKt                                   : loaded 2 times (x 71B)
+Class kotlin.Unit                                                                     : loaded 2 times (x 71B)
+Class org.objectweb.asm.RecordComponentWriter                                         : loaded 2 times (x 78B)
+Class com.google.common.util.concurrent.AbstractFuture$Listener                       : loaded 2 times (x 72B)
+Class com.google.common.base.CharMatcher$Or                                           : loaded 2 times (x 112B)
+Class Settings_gradle$1$1                                                             : loaded 2 times (x 74B)
+Class kotlin.io.FileTreeWalk$DirectoryState                                           : loaded 2 times (x 73B)
+Class kotlin.ranges.RangesKt                                                          : loaded 2 times (x 71B)
+Class org.objectweb.asm.Attribute                                                     : loaded 2 times (x 77B)
+Class com.google.common.base.Supplier                                                 : loaded 2 times (x 70B)
+Class org.gradle.internal.classloader.VisitableURLClassLoader                         : loaded 2 times (x 117B)
+Class kotlin.sequences.FlatteningSequence$iterator$1                                  : loaded 2 times (x 79B)
+Class kotlin.collections.ArraysUtilJVM                                                : loaded 2 times (x 71B)
+Class kotlin.jvm.functions.Function0                                                  : loaded 2 times (x 70B)
+Class Settings_gradle                                                                 : loaded 2 times (x 124B)
+Class org.gradle.internal.Cast                                                        : loaded 2 times (x 71B)
+Class org.gradle.api.Action                                                           : loaded 2 times (x 70B)
+Class jdk.internal.jimage.decompressor.ZipDecompressor                                : loaded 2 times (x 75B)
+Class kotlin.properties.ReadWriteProperty                                             : loaded 2 times (x 70B)
+Class kotlin.collections.AbstractMutableList                                          : loaded 2 times (x 206B)
+Class kotlin.jvm.functions.Function1                                                  : loaded 2 times (x 70B)
+Class com.google.common.base.Strings                                                  : loaded 2 times (x 71B)
+Class com.google.common.collect.Sets                                                  : loaded 2 times (x 71B)
+Class org.objectweb.asm.Handler                                                       : loaded 2 times (x 72B)
+Class com.google.common.base.CharMatcher$FastMatcher                                  : loaded 2 times (x 111B)
+Class com.google.common.base.Ticker                                                   : loaded 2 times (x 72B)
+Class kotlin.jvm.internal.markers.KMutableIterator                                    : loaded 2 times (x 70B)
+Class kotlin.jvm.functions.Function2                                                  : loaded 2 times (x 70B)
+Class kotlin.KotlinNothingValueException                                              : loaded 2 times (x 82B)
+Class com.google.devtools.ksp.processing.KSPConfig                                    : loaded 2 times (x 72B)
+Class [Lcom.google.common.cache.LocalCache$Segment;                                   : loaded 2 times (x 69B)
+Class com.google.common.base.Predicate                                                : loaded 2 times (x 70B)
+Class [Lcom.google.common.cache.LocalCache$Strength;                                  : loaded 2 times (x 69B)
+Class com.google.common.cache.CacheBuilder$1                                          : loaded 2 times (x 85B)
+Class com.google.common.collect.ImmutableMap                                          : loaded 2 times (x 120B)
+Class org.gradle.internal.classpath.DefaultClassPath$ImmutableUniqueList$Builder      : loaded 2 times (x 75B)
+Class kotlin.io.FileTreeWalk$WalkState                                                : loaded 2 times (x 73B)
+Class kotlin.jvm.functions.Function3                                                  : loaded 2 times (x 70B)
+Class kotlin.collections.MapsKt___MapsJvmKt                                           : loaded 2 times (x 71B)
+Class com.google.common.base.CharMatcher$NegatedFastMatcher                           : loaded 2 times (x 113B)
+Class com.google.common.cache.LocalCache                                              : loaded 2 times (x 187B)
+Class com.google.common.cache.CacheBuilder$2                                          : loaded 2 times (x 79B)
+Class kotlin.jvm.functions.Function4                                                  : loaded 2 times (x 70B)
+Class kotlin.annotation.Target                                                        : loaded 2 times (x 70B)
+Class kotlin.collections.EmptySet                                                     : loaded 2 times (x 122B)
+Class kotlin.collections.CollectionsKt___CollectionsKt                                : loaded 2 times (x 71B)
+Class com.google.common.collect.ArrayListMultimap                                     : loaded 2 times (x 172B)
+Class com.google.common.cache.CacheBuilder$3                                          : loaded 2 times (x 72B)
+Class [Lcom.google.common.collect.AbstractMapEntry;                                   : loaded 2 times (x 69B)
+Class com.google.common.collect.ImmutableEntry                                        : loaded 2 times (x 82B)
+Class org.gradle.api.GradleException                                                  : loaded 2 times (x 82B)
+Class jdk.internal.jimage.ImageStrings                                                : loaded 2 times (x 70B)
+Class kotlin.jvm.functions.Function5                                                  : loaded 2 times (x 70B)
+Class kotlin.annotation.Retention                                                     : loaded 2 times (x 70B)
+Class kotlin.reflect.KDeclarationContainer                                            : loaded 2 times (x 70B)
+Class kotlin.text.StringsKt___StringsJvmKt                                            : loaded 2 times (x 71B)
+Class com.google.common.collect.CollectPreconditions                                  : loaded 2 times (x 71B)
+Class kotlin.jvm.functions.Function6                                                  : loaded 2 times (x 70B)
+Class kotlin.io.FilesKt                                                               : loaded 2 times (x 71B)
+Class kotlin.collections.ArraysKt___ArraysKt                                          : loaded 2 times (x 71B)
+Class kotlin.collections.MapsKt___MapsKt                                              : loaded 2 times (x 71B)
+Class com.google.common.collect.SortedMapDifference                                   : loaded 2 times (x 70B)
+Class [Lkotlin.time.DurationUnit;                                                     : loaded 2 times (x 69B)
+Class kotlin.jvm.functions.Function7                                                  : loaded 2 times (x 70B)
+Class kotlin.sequences.SequencesKt___SequencesKt$asIterable$$inlined$Iterable$1       : loaded 2 times (x 79B)
+Class kotlin.collections.MapsKt__MapWithDefaultKt                                     : loaded 2 times (x 71B)
+Class com.google.common.cache.LocalCache$EntryFactory                                 : loaded 2 times (x 83B)
+Class [Lkotlin.annotation.AnnotationRetention;                                        : loaded 2 times (x 69B)
+Class kotlin.jvm.functions.Function8                                                  : loaded 2 times (x 70B)
+Class kotlin.collections.builders.MapBuilder$Companion                                : loaded 2 times (x 71B)
+Class kotlin.text.StringsKt___StringsKt                                               : loaded 2 times (x 71B)
+Class kotlin.collections.CollectionsKt__MutableCollectionsJVMKt                       : loaded 2 times (x 71B)
+Class kotlin.enums.EnumEntriesKt                                                      : loaded 2 times (x 71B)
+Class com.google.common.cache.LocalCache$AbstractReferenceEntry                       : loaded 2 times (x 107B)
+Class org.gradle.internal.IoActions                                                   : loaded 2 times (x 71B)
+Class kotlin.annotation.MustBeDocumented                                              : loaded 2 times (x 70B)
+Class kotlin.jvm.functions.Function10                                                 : loaded 2 times (x 70B)
+Class kotlin.jvm.functions.Function9                                                  : loaded 2 times (x 70B)
+Class [Lkotlin.reflect.KClassifier;                                                   : loaded 2 times (x 69B)
+Class [Lkotlin.LazyThreadSafetyMode;                                                  : loaded 2 times (x 69B)
+Class org.objectweb.asm.SymbolTable                                                   : loaded 2 times (x 72B)
+Class com.google.common.cache.CacheLoader$InvalidCacheLoadException                   : loaded 2 times (x 82B)
+Class com.google.common.collect.ImmutableSet$RegularSetBuilderImpl                    : loaded 2 times (x 77B)
+Class org.gradle.internal.classloader.SystemClassLoaderSpec                           : loaded 2 times (x 71B)
+Class kotlin.jvm.functions.Function11                                                 : loaded 2 times (x 70B)
+Class kotlin.reflect.KAnnotatedElement                                                : loaded 2 times (x 70B)
+Class kotlin.jvm.internal.markers.KMutableCollection                                  : loaded 2 times (x 70B)
+Class kotlin.coroutines.intrinsics.IntrinsicsKt                                       : loaded 2 times (x 71B)
+Class kotlin.ranges.IntRange$Companion                                                : loaded 2 times (x 71B)
+Class kotlin.collections.EmptyMap                                                     : loaded 2 times (x 108B)
+Class kotlin.jvm.internal.Intrinsics                                                  : loaded 2 times (x 71B)
+Class com.google.common.cache.LocalCache$StrongEntry                                  : loaded 2 times (x 108B)
+Class com.google.common.util.concurrent.AbstractFuture$TrustedFuture                  : loaded 2 times (x 114B)
+Class com.google.common.cache.LoadingCache                                            : loaded 2 times (x 70B)
+Class jdk.internal.jrtfs.JrtFileSystem                                                : loaded 2 times (x 102B)
+Class kotlin.jvm.functions.Function12                                                 : loaded 2 times (x 70B)
+Class kotlin.coroutines.intrinsics.CoroutineSingletons                                : loaded 2 times (x 79B)
+Class kotlin.collections.MapsKt                                                       : loaded 2 times (x 71B)
+Class kotlin.collections.CollectionsKt__IterablesKt                                   : loaded 2 times (x 71B)
+Class org.objectweb.asm.MethodWriter                                                  : loaded 2 times (x 106B)
+Class [Lcom.google.common.cache.Weigher;                                              : loaded 2 times (x 69B)
+Class com.google.common.collect.RegularImmutableMap$BucketOverflowException           : loaded 2 times (x 82B)
+Class jdk.internal.jimage.decompressor.CompressedResourceHeader                       : loaded 2 times (x 71B)
+Class kotlin.jvm.functions.Function13                                                 : loaded 2 times (x 70B)
+Class kotlin.sequences.SequenceBuilderIterator                                        : loaded 2 times (x 85B)
+Class kotlin.text.Charsets                                                            : loaded 2 times (x 71B)
+Class kotlin.ranges.OpenEndRange                                                      : loaded 2 times (x 70B)
+Class kotlin.KotlinNullPointerException                                               : loaded 2 times (x 83B)
+Class kotlin.jvm.functions.Function14                                                 : loaded 2 times (x 70B)
+Class kotlin.ranges.RangesKt___RangesKt                                               : loaded 2 times (x 71B)
+Class com.google.common.collect.RegularImmutableBiMap                                 : loaded 2 times (x 149B)
+Class com.google.common.base.CharMatcher$Negated                                      : loaded 2 times (x 113B)
+Class com.google.common.base.CharMatcher$Is                                           : loaded 2 times (x 111B)
+Class com.google.common.cache.LocalCache$ValueReference                               : loaded 2 times (x 70B)
+Class kotlin.collections.ArrayDeque$Companion                                         : loaded 2 times (x 71B)
+Class kotlin.jvm.functions.Function15                                                 : loaded 2 times (x 70B)
+Class kotlin.text.CharsKt__CharKt                                                     : loaded 2 times (x 71B)
+Class kotlin.collections.ArraysKt                                                     : loaded 2 times (x 71B)
+Class com.google.common.base.PatternCompiler                                          : loaded 2 times (x 70B)
+Class com.google.common.util.concurrent.AbstractFuture$Failure                        : loaded 2 times (x 72B)
+Class com.google.common.base.Equivalence$Equals                                       : loaded 2 times (x 82B)
+Class com.google.common.collect.Hashing                                               : loaded 2 times (x 71B)
+Class com.google.common.base.Preconditions                                            : loaded 2 times (x 71B)
+Class kotlin.jvm.functions.Function16                                                 : loaded 2 times (x 70B)
+Class kotlin.coroutines.EmptyCoroutineContext                                         : loaded 2 times (x 77B)
+Class kotlin.collections.SetsKt__SetsKt                                               : loaded 2 times (x 71B)
+Class kotlin.LazyKt                                                                   : loaded 2 times (x 71B)
+Class com.google.common.base.Joiner$1                                                 : loaded 2 times (x 80B)
+Class org.objectweb.asm.Label                                                         : loaded 2 times (x 73B)
+Class org.objectweb.asm.CurrentFrame                                                  : loaded 2 times (x 73B)
+Class org.objectweb.asm.ClassTooLargeException                                        : loaded 2 times (x 83B)
+Class com.google.common.base.CharMatcher                                              : loaded 2 times (x 111B)
+Class com.google.common.collect.PeekingIterator                                       : loaded 2 times (x 70B)
+Class kotlin.InitializedLazyImpl                                                      : loaded 2 times (x 76B)
+Class kotlin.jvm.functions.Function17                                                 : loaded 2 times (x 70B)
+Class kotlin.collections.ArraysKt__ArraysJVMKt                                        : loaded 2 times (x 71B)
+Class com.google.common.collect.Maps$IteratorBasedAbstractMap                         : loaded 2 times (x 125B)
+Class com.google.common.base.Joiner$2                                                 : loaded 2 times (x 79B)
+Class org.objectweb.asm.Frame                                                         : loaded 2 times (x 73B)
+Class org.objectweb.asm.MethodVisitor                                                 : loaded 2 times (x 105B)
+Class com.google.common.base.CharMatcher$1                                            : loaded 2 times (x 113B)
+Class com.google.common.base.CharMatcher$NamedFastMatcher                             : loaded 2 times (x 112B)
+Class com.google.common.cache.LocalCache$EntryFactory$1                               : loaded 2 times (x 83B)
+Class [Lcom.google.common.cache.RemovalListener;                                      : loaded 2 times (x 69B)
+Class kotlin.jvm.functions.Function18                                                 : loaded 2 times (x 70B)
+Class kotlin.jvm.internal.CallableReference$NoReceiver                                : loaded 2 times (x 71B)
+Class kotlin.text.StringsKt__StringBuilderKt                                          : loaded 2 times (x 71B)
+Class com.google.common.cache.LocalCache$EntryFactory$2                               : loaded 2 times (x 83B)
+Class org.gradle.api.internal.classpath.GlobalCacheRootsProvider                      : loaded 2 times (x 70B)
+Class kotlin.jvm.functions.Function19                                                 : loaded 2 times (x 70B)
+Class kotlin.reflect.KMutableProperty$Setter                                          : loaded 2 times (x 70B)
+Class kotlin.Lazy                                                                     : loaded 2 times (x 70B)
+Class kotlin.NoWhenBranchMatchedException                                             : loaded 2 times (x 82B)
+Class org.objectweb.asm.ModuleWriter                                                  : loaded 2 times (x 82B)
+Class com.google.common.cache.LocalCache$EntryFactory$3                               : loaded 2 times (x 83B)
+Class com.google.common.base.Ticker$1                                                 : loaded 2 times (x 72B)
+Class com.google.common.collect.Maps$BiMapConverter                                   : loaded 2 times (x 90B)
+Class com.google.common.collect.ImmutableMapEntrySet$RegularEntrySet                  : loaded 2 times (x 152B)
+Class com.google.common.collect.ImmutableSet$Builder                                  : loaded 2 times (x 85B)
+Class com.google.common.base.CharMatcher$InRange                                      : loaded 2 times (x 111B)
+Class com.google.common.cache.LocalCache$EntryFactory$4                               : loaded 2 times (x 83B)
+Class com.google.common.cache.LocalCache$EntryFactory$5                               : loaded 2 times (x 83B)
+Class kotlin.time.Duration                                                            : loaded 2 times (x 74B)
+Class [Lkotlin.reflect.KProperty;                                                     : loaded 2 times (x 69B)
+Class kotlin.jvm.internal.markers.KMappedMarker                                       : loaded 2 times (x 70B)
+Class kotlin.sequences.FlatteningSequence                                             : loaded 2 times (x 75B)
+Class com.google.common.cache.LocalCache$EntryFactory$6                               : loaded 2 times (x 83B)
+Class org.gradle.internal.installation.CurrentGradleInstallationLocator               : loaded 2 times (x 71B)
+Class kotlin.coroutines.jvm.internal.SpillingKt                                       : loaded 2 times (x 71B)
+Class [Lkotlin.io.FileWalkDirection;                                                  : loaded 2 times (x 69B)
+Class com.google.common.collect.Maps$KeySet                                           : loaded 2 times (x 137B)
+Class com.google.common.collect.ImmutableSet$EmptySetBuilderImpl                      : loaded 2 times (x 76B)
+Class com.google.common.cache.LocalCache$EntryFactory$7                               : loaded 2 times (x 83B)
+Class com.google.common.collect.ImmutableList                                         : loaded 2 times (x 206B)
+Class org.gradle.internal.service.DefaultServiceLocator                               : loaded 2 times (x 83B)
+Class kotlin.reflect.KMutableProperty0                                                : loaded 2 times (x 70B)
+Class kotlin.reflect.KClassifier                                                      : loaded 2 times (x 70B)
+Class kotlin.io.FileTreeWalk                                                          : loaded 2 times (x 75B)
+Class kotlin.coroutines.jvm.internal.SuspendFunction                                  : loaded 2 times (x 70B)
+Class com.google.common.cache.LocalCache$EntryFactory$8                               : loaded 2 times (x 83B)
+Class com.google.common.collect.ImmutableSet$SetBuilderImpl                           : loaded 2 times (x 76B)
+Class org.gradle.internal.installation.CurrentGradleInstallation                      : loaded 2 times (x 73B)
+Class kotlin.jvm.internal.Ref$BooleanRef                                              : loaded 2 times (x 71B)
+Class kotlin.jvm.internal.StringCompanionObject                                       : loaded 2 times (x 71B)
+Class kotlin.reflect.KMutableProperty1                                                : loaded 2 times (x 70B)
+Class kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt                      : loaded 2 times (x 71B)
+Class kotlin.coroutines.jvm.internal.CoroutineStackFrame                              : loaded 2 times (x 70B)
+Class com.google.common.cache.CacheLoader$1                                           : loaded 2 times (x 75B)
+Class com.google.common.collect.ImmutableList$SubList                                 : loaded 2 times (x 209B)
+Class org.gradle.util.internal.GUtil                                                  : loaded 2 times (x 71B)
+Class kotlin.reflect.KMutableProperty2                                                : loaded 2 times (x 70B)
+Class kotlin.io.NoSuchFileException                                                   : loaded 2 times (x 82B)
+Class kotlin.collections.CollectionsKt                                                : loaded 2 times (x 71B)
+Class com.google.common.cache.AbstractCache$StatsCounter                              : loaded 2 times (x 70B)
+Class kotlin.time.DurationUnitKt                                                      : loaded 2 times (x 71B)
+Class kotlin.coroutines.jvm.internal.DebugProbesKt                                    : loaded 2 times (x 71B)
+Class kotlin.coroutines.CoroutineContext                                              : loaded 2 times (x 70B)
+Class com.google.common.collect.Iterators$MergingIterator                             : loaded 2 times (x 81B)
+Class com.google.common.collect.RegularImmutableSet                                   : loaded 2 times (x 149B)
+Class org.gradle.internal.installation.GradleInstallation                             : loaded 2 times (x 75B)
+Class jdk.internal.jimage.decompressor.ResourceDecompressor$StringsProvider           : loaded 2 times (x 70B)
+Class com.google.common.collect.Iterables                                             : loaded 2 times (x 71B)
+Class kotlin.io.FileWalkDirection                                                     : loaded 2 times (x 79B)
+Class kotlin.jvm.KotlinReflectionNotSupportedError                                    : loaded 2 times (x 82B)
+Class kotlin.ranges.IntProgression                                                    : loaded 2 times (x 81B)
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.8521)
+OS uptime: 6 days 18:54 hours
+
+CPU: total 12 (initial active 12) (6 cores per cpu, 2 threads per core) family 6 model 186 stepping 2 microcode 0x410e, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, clwb, serialize, rdtscp, rdpid, fsrm, f16c, pku, cet_ibt, cet_ss
+Processor Information for the first 12 processors :
+  Max Mhz: 2100, Current Mhz: 2100, Mhz Limit: 2100
+
+Memory: 4k page, system-wide physical 16087M (1829M free)
+TotalPageFile size 24729M (AvailPageFile size 5M)
+current process WorkingSet (physical memory assigned to process): 635M, peak: 635M
+current process commit charge ("private bytes"): 718M, peak: 734M
+
+vm_info: OpenJDK 64-Bit Server VM (21.0.9+-14649483-b1163.86) for windows-amd64 JRE (21.0.9+-14649483-b1163.86), built on 2025-12-30T22:08:35Z by "builder" with MS VC++ 16.10 / 16.11 (VS2019)
+
+END.

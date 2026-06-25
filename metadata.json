@@ -1,0 +1,6 @@
+{
+  "name": "LoanBook",
+  "description": "Personal loan and finance management application with calculators and offline support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
